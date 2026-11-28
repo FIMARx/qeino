@@ -597,6 +597,7 @@
 
         // Founder Story
         ['#tarina .section-title', 'Berättelsen bakom Qeino'],
+        ['.story-caption-text', 'Hannu Alhovuori • Elektroniklaboratorium, Sibbo'],
         ['.csw-badge', 'Finns även'],
         ['.csw-content strong', 'Fjärrstyrning för Webasto & Eberspächer (CSW-1):'],
         ['.csw-content > span', 'Styr bilens bränslevärmare direkt med bilens egen originalnyckel utan dyra tilläggsdosor. Tillverkad och testad i Sibbo.'],
@@ -722,7 +723,7 @@
         ['#tarina .story-text > p:nth-of-type(1)', 'Qeino Oy föddes ur ett verkligt behov och en finsk ingenjörsanda som aldrig nöjer sig med halvdana lösningar. När köld, blötsnö och underkylt regn gjorde morgonladdningen av elbilen till en kamp inleddes produktutvecklingen.'],
         ['#tarina .story-text > p:nth-of-type(2)', 'Företagets grundare <strong>Hannu Alhovuori</strong> har över 40 års erfarenhet av elektronik, fordonselektronik och industriell konstruktion. Varje enhet från Qeino konstrueras, monteras och testas noggrant i Sibbo för att tåla tuffa nordiska förhållanden.'],
         ['#tarina .story-text > p:nth-of-type(3)', 'Vi tillverkar ingen slit-och-släng-massproduktion – våra enheter är reparerbara, hållbara och genomtänkta elinnovationer.'],
-        ['.story-author-tag', '<strong>Hannu Alhovuori</strong> — Grundare &amp; Elingenjör, Qeino Oy'],
+        ['.story-author-meta', '<strong>Hannu Alhovuori</strong> — Grundare &amp; Elingenjör, Qeino Oy'],
         ['.csw-price-pill', '129,00 € <small>(inkl. moms 25,5 %)</small>'],
         ['.faq-item:nth-child(2) .faq-answer p', 'Valet beror på släpvagnens bakljus. Om släpet har moderna <strong>LED-bakljus</strong> väljer du <strong>TBS-231-L</strong>. Om släpet har traditionella <strong>glödlampor</strong> väljer du <strong>TBS-221</strong>.'],
         ['.contact-obsidian-footer .obsidian-perk:nth-child(1) span', '<strong>2 års fabriksgaranti</strong> &amp; 14 dagars returrätt'],
@@ -755,6 +756,8 @@
         ['.hero-product-switch', 'aria-label', 'Förhandsgranska huvudprodukter'],
         ['.trust-ribbon', 'aria-label', 'Garantier och leveranslöften'],
         ['#lidaidMainImg', 'alt', 'LidAid laddluckevärmare styrenhet'],
+        ['.story-photo-frame img', 'alt', 'Hannu Alhovuori monterar och testar Qeinos elektronik i Sibbo'],
+        ['.story-author-avatar', 'alt', 'Hannu Alhovuori, grundare och elingenjör på Qeino Oy'],
         ['#lidaidHotspots', 'aria-label', 'Produktens tekniska komponenter'],
         ['#lidaidHotspots .hotspot-pin:nth-child(1)', 'aria-label', 'Komponent: Huvudbrytare'],
         ['#lidaidHotspots .hotspot-pin:nth-child(2)', 'aria-label', 'Komponent: LED-indikatorer'],
@@ -975,6 +978,7 @@
 
         // Founder Story
         ['#tarina .section-title', 'The Story Behind Qeino'],
+        ['.story-caption-text', 'Hannu Alhovuori • Electronics Lab, Sipoo, Finland'],
         ['.csw-badge', 'Also Available'],
         ['.csw-content strong', 'Webasto & Eberspächer Remote Control (CSW-1):'],
         ['.csw-content > span', 'Trigger your vehicle’s auxiliary heater directly using your original factory car key — no bulky extra fobs. Built and tested in Sipoo.'],
@@ -1100,7 +1104,7 @@
         ['#tarina .story-text > p:nth-of-type(1)', 'Qeino Oy was born out of real-world frustration and Finnish engineering grit that refuses half-baked fixes. When sub-zero cold, slush, and freezing rain turned morning EV charging into a battle, development began.'],
         ['#tarina .story-text > p:nth-of-type(2)', 'Founder <strong>Hannu Alhovuori</strong> brings over 40 years of hands-on experience in electronics, automotive electrics, and industrial design. Every Qeino unit is engineered, assembled, and individually tested in Sipoo to endure harsh Nordic winters.'],
         ['#tarina .story-text > p:nth-of-type(3)', 'We never build disposable mass-market gadgets — our devices are repairable, rugged, and thoughtfully crafted electrical innovations.'],
-        ['.story-author-tag', '<strong>Hannu Alhovuori</strong> — Founder &amp; Electrical Engineer, Qeino Oy'],
+        ['.story-author-meta', '<strong>Hannu Alhovuori</strong> — Founder &amp; Electrical Engineer, Qeino Oy'],
         ['.csw-price-pill', '€129.00 <small>(incl. 25.5% VAT)</small>'],
         ['.faq-item:nth-child(2) .faq-answer p', 'Simply match your trailer’s taillights. If your trailer uses modern <strong>LED taillights</strong>, choose <strong>TBS-231-L</strong>. If it uses traditional <strong>incandescent bulbs</strong>, choose <strong>TBS-221</strong>.'],
         ['.contact-obsidian-footer .obsidian-perk:nth-child(1) span', '<strong>2-Year Factory Warranty</strong> &amp; 14-day return policy'],
@@ -1132,6 +1136,8 @@
         ['.hero-product-switch', 'aria-label', 'Preview flagship products'],
         ['.trust-ribbon', 'aria-label', 'Warranties and shipping guarantees'],
         ['#lidaidMainImg', 'alt', 'LidAid charge port heater controller unit'],
+        ['.story-photo-frame img', 'alt', 'Hannu Alhovuori assembling and testing Qeino electronics in Sipoo, Finland'],
+        ['.story-author-avatar', 'alt', 'Hannu Alhovuori, Founder and Electrical Engineer at Qeino Oy'],
         ['#lidaidHotspots', 'aria-label', 'Technical hardware callouts'],
         ['#lidaidHotspots .hotspot-pin:nth-child(1)', 'aria-label', 'Component: Main power switch'],
         ['#lidaidHotspots .hotspot-pin:nth-child(2)', 'aria-label', 'Component: Status LEDs'],

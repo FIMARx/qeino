@@ -432,7 +432,7 @@ function initQeinoApp() {
       return false;
     }
 
-    const mailtoUrl = `mailto:qeino.fi@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+    const mailtoUrl = `mailto:info@qeino.fi?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
     window.location.href = mailtoUrl;
     
     const successBanner = document.getElementById('inquirySuccess');
@@ -450,7 +450,7 @@ function initQeinoApp() {
   window.copyInquiryMessage = function() {
     const ui = getI18nData()?.ui || {};
     const data = buildInquiryData();
-    const formatted = `${ui.copySubjectLabel || 'Aihe'}: ${data.subject}\n\n${data.body}\n\n${ui.copyRecipientLabel || 'Vastaanottaja'}: qeino.fi@gmail.com`;
+    const formatted = `${ui.copySubjectLabel || 'Aihe'}: ${data.subject}\n\n${data.body}\n\n${ui.copyRecipientLabel || 'Vastaanottaja'}: info@qeino.fi`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(formatted).then(() => {
@@ -649,10 +649,10 @@ function initQeinoApp() {
   // 9c. 1-Click Copy Email Helper (Footer)
   window.copyEmailAddress = function() {
     const ui = getI18nData()?.ui || {};
-    const email = 'qeino.fi@gmail.com';
+    const email = 'info@qeino.fi';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(email).then(() => {
-        showToast(ui.emailCopiedToast || 'Sähköpostiosoite qeino.fi@gmail.com kopioitu!');
+        showToast(ui.emailCopiedToast || 'Sähköpostiosoite info@qeino.fi kopioitu!');
       }).catch(() => {
         fallbackCopyText(email);
       });

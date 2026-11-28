@@ -150,7 +150,7 @@
         copyBtnDone: '✓ Viesti kopioitu leikepöydälle!',
         copyBtnDefault: 'Kopioi viesti leikepöydälle',
         copySuccessToast: 'Viesti kopioitu leikepöydälle! Voit nyt liittää sen sähköpostiisi.',
-        emailCopiedToast: 'Sähköpostiosoite qeino.fi@gmail.com kopioitu!',
+        emailCopiedToast: 'Sähköpostiosoite info@qeino.fi kopioitu!',
         lightboxFallbackAlt: 'Suurennettu kuva',
         lightboxFallbackCaption: 'Tuotekuva'
       }
@@ -288,7 +288,7 @@
         copyBtnDone: '✓ Meddelandet kopierat!',
         copyBtnDefault: 'Kopiera meddelande till urklipp',
         copySuccessToast: 'Meddelandet kopierat! Klistra in det direkt i din e-post.',
-        emailCopiedToast: 'E-postadressen qeino.fi@gmail.com kopierad!',
+        emailCopiedToast: 'E-postadressen info@qeino.fi kopierad!',
         lightboxFallbackAlt: 'Förstorad bild',
         lightboxFallbackCaption: 'Produktbild'
       }
@@ -426,7 +426,7 @@
         copyBtnDone: '✓ Message copied to clipboard!',
         copyBtnDefault: 'Copy message to clipboard',
         copySuccessToast: 'Message copied to clipboard! Paste it directly into your email.',
-        emailCopiedToast: 'Email address qeino.fi@gmail.com copied!',
+        emailCopiedToast: 'Email address info@qeino.fi copied!',
         lightboxFallbackAlt: 'Enlarged image',
         lightboxFallbackCaption: 'Product photo'
       }
@@ -731,9 +731,9 @@
         ['label[for="inquiryProduct"]', 'Välj produkt eller ärende <span class="required-star">*</span>'],
         ['label[for="inquiryName"]', 'Namn <span class="required-star">*</span>'],
         ['label[for="inquiryEmail"]', 'E-postadress <span class="required-star">*</span>'],
-        ['#inquirySuccess p', 'Mottagare: <strong>qeino.fi@gmail.com</strong>. Om du använder webbmejl (t.ex. Gmail) klickar du på "Kopiera meddelande till urklipp" ovan och klistrar in meddelandet direkt.'],
+        ['#inquirySuccess p', 'Mottagare: <strong>info@qeino.fi</strong>. Om du använder webbmejl (t.ex. Gmail) klickar du på "Kopiera meddelande till urklipp" ovan och klistrar in meddelandet direkt.'],
         ['.footer-col:nth-child(3) .footer-links li:nth-child(3)', 'Tel: <a href="tel:+358443069752">+358 44 306 9752</a>'],
-        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'E-post: <a href="mailto:qeino.fi@gmail.com">qeino.fi@gmail.com</a>']
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'E-post: <a href="mailto:info@qeino.fi">info@qeino.fi</a>']
       ],
       tailText: [
         // Elements containing an icon/dot child + trailing text node
@@ -1109,9 +1109,9 @@
         ['label[for="inquiryProduct"]', 'Select product or topic <span class="required-star">*</span>'],
         ['label[for="inquiryName"]', 'Full Name <span class="required-star">*</span>'],
         ['label[for="inquiryEmail"]', 'Email Address <span class="required-star">*</span>'],
-        ['#inquirySuccess p', 'Recipient: <strong>qeino.fi@gmail.com</strong>. If you use webmail (e.g., Gmail), click "Copy message to clipboard" above and paste it straight in.'],
+        ['#inquirySuccess p', 'Recipient: <strong>info@qeino.fi</strong>. If you use webmail (e.g., Gmail), click "Copy message to clipboard" above and paste it straight in.'],
         ['.footer-col:nth-child(3) .footer-links li:nth-child(3)', 'Phone: <a href="tel:+358443069752">+358 44 306 9752</a>'],
-        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'Email: <a href="mailto:qeino.fi@gmail.com">qeino.fi@gmail.com</a>']
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'Email: <a href="mailto:info@qeino.fi">info@qeino.fi</a>']
       ],
       tailText: [
         ['.hero-section .teaser', '01 / Finnish Automotive Innovation'],

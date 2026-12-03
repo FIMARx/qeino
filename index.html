@@ -41,7 +41,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- Clean Archi Engineering Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 
   <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
   <script type="application/ld+json">
@@ -93,7 +93,7 @@
         "@type": "Product",
         "@id": "https://qeino.fi/#takavalokytkin",
         "name": "Perävaunun takavalokytkin (TBS)",
-        "description": "Mallisuojattu suomalainen kytkinyksikkö perävaunun omille peruutusvaloille vilkkusignaaleilla.",
+        "description": "Mallisuojattu suomalainen kytkinyksikkö, jolla perävaunuun erikseen asennettuja valoja voidaan käyttää työ- ja peruutusvaloina piha- ja yksityisalueilla ilman auton takasumuvalon syttymistä.",
         "brand": { "@type": "Brand", "name": "Qeino" },
         "manufacturer": { "@id": "https://qeino.fi/#organization" },
         "image": "https://qeino.fi/assets/img/tbs-device.webp",
@@ -111,10 +111,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Purkaako LidAid auton akun, jos auto seisoo pakkasessa pitkään?",
+            "name": "Miten LidAid käyttää auton 12 V akkua pakkaspysäköinnissä?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ei pura. LidAid kytketään auton 12 V -herätevirtaan, joten se toimii vain, kun auto on 'hereillä' tai latauksessa. Lisäksi mikroprosessori katkaisee lämmityksen automaattisesti, kun ympäristön lämpötila nousee yli +4 °C. Jos auto seisoo pitempään kuin kaksi vuorokautta, suosittelemme käyttämään 12 V -akkulaturia."
+              "text": "LidAid voi toimia myös auton ollessa pysäköitynä ja sammutettuna, ja lämmityksen ollessa päällä se ottaa tarvitsemansa energian (noin 20 W) auton 12 V akusta. Lämmitys katkeaa automaattisesti NTC-lämpöanturin lämpötilan saavuttaessa +4 °C, esimerkiksi lämpimässä autotallissa tai pysäköintihallissa. LidAidissa ei ole akun jännitteen mittausta eikä alijännitteeseen perustuvaa katkaisua, joten suosittelemme auton 12 V akun ylläpitolaturin käyttöä erityisesti pitkäaikaisessa pakkaspysäköinnissä auton valmistajan ohjeiden mukaisesti."
             }
           },
           {
@@ -130,7 +130,7 @@
             "name": "Saako takavalokytkintä käyttää tavallisessa tieliikenteessä?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Takavalokytkintä ei ole hyväksytty yleiseen tieliikennekäyttöön. Laitteen voi laillisesti kytkeä päälle vasta, kun olet yleisen tieliikenteen ulkopuolella, kuten mökkitiellä, työmaalla, puistoalueella tai omassa pihassa."
+              "text": "TBS:n erillisten työ- ja peruutusvalojen käyttö on tarkoitettu piha- ja yksityisalueille, ei yleisessä tieliikenteessä käytettäväksi. Maantiellä ajettaessa laite pidetään kytkettynä pois."
             }
           },
           {
@@ -139,6 +139,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Laite on suunniteltu henkilöautojen 12 voltin järjestelmään. Laite voidaan kuitenkin asentaa 24 voltin järjestelmään lisäämällä plusjohtoon 1 watin etuvastus, jonka arvo on 300 ohmia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vaikuttaako LidAid-asennus auton tehdastakuuseen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LidAid kytketään auton 12 V sähköjärjestelmään asennusohjeen mukaisesti eikä tarvitse suoraa kytkentää auton korkeajänniteakustoon. Emme voi ottaa kantaa siihen, miten kukin auton valmistaja suhtautuu lisälaitteeseen, joten mahdollisen vaikutuksen selvittäminen auton tehdastakuuseen jää asiakkaan vastuulle."
             }
           }
         ]
@@ -315,16 +323,16 @@
           <div class="hero-card-footer">
             <div class="hero-specs-mini">
               <div class="mini-spec">
-                <span class="label" id="heroSpec1Label">Virrankulutus</span>
-                <span class="val" id="heroSpec1Val">~20 W</span>
+                <span class="label" id="heroSpec1Label">Lämmitysteho</span>
+                <span class="val" id="heroSpec1Val">noin 20 W</span>
               </div>
               <div class="mini-spec">
-                <span class="label" id="heroSpec2Label">Säätöalue</span>
-                <span class="val" id="heroSpec2Val">+45...+65°C</span>
+                <span class="label" id="heroSpec2Label">Käyttöjännite</span>
+                <span class="val" id="heroSpec2Val">12 V DC</span>
               </div>
               <div class="mini-spec">
                 <span class="label" id="heroSpec3Label">Katkaisu</span>
-                <span class="val" id="heroSpec3Val">&gt; +4°C autom.</span>
+                <span class="val" id="heroSpec3Val">+4 °C autom.</span>
               </div>
             </div>
             <a href="#lidaid" id="heroPreviewCta" class="hero-card-cta-bar">
@@ -348,7 +356,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <div class="trust-item-content">
-            <h3>2 vuoden tehdastakuu</h3>
+            <h3>24 kk valmistajan takuu</h3>
             <p>Suomalaista laatutyötä suoraan valmistajalta Sipoosta.</p>
           </div>
         </div>
@@ -368,8 +376,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
           </div>
           <div class="trust-item-content">
-            <h3>Varastossa Sipoossa</h3>
-            <p>Lähetys 1–2 arkipäivässä Postin seurantakoodilla.</p>
+            <h3>Nopea Posti-toimitus Sipoosta</h3>
+            <p>Varastotuotteet lähetetään yleensä 1–2 arkipäivässä seurantakoodilla.</p>
           </div>
         </div>
 
@@ -378,8 +386,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <div class="trust-item-content">
-            <h3>Turvallinen 12 V -akulle</h3>
-            <p>Älykäs katkaisu yli +4 °C:n lämpötilassa suojaa akkua.</p>
+            <h3>Automaattinen +4 °C katkaisu</h3>
+            <p>NTC-lämpöanturi katkaisee lämmityksen lämpötilan saavuttaessa +4 °C.</p>
           </div>
         </div>
       </div>
@@ -456,7 +464,7 @@
                   </span>
                 </button>
 
-                <button type="button" class="hotspot-pin tooltip-align-left" style="top: 72%; left: 16%;" aria-label="Rakenneosa: Johtosarja ja NTC-anturi" aria-expanded="false" data-title="Johtosarja & Anturi" data-desc="12V herätejohto ja tarkka NTC-anturi auton luukun sisään.">
+                <button type="button" class="hotspot-pin tooltip-align-left" style="top: 72%; left: 16%;" aria-label="Rakenneosa: Johtosarja ja NTC-anturi" aria-expanded="false" data-title="Johtosarja & Anturi" data-desc="12 V kytkentäjohdot ja tarkka NTC-lämpöanturi latausluukun sisärakenteisiin.">
                   <span class="hotspot-pulse" aria-hidden="true"></span>
                   <span class="hotspot-circle" aria-hidden="true">
                     <svg class="hotspot-icon" width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -465,7 +473,7 @@
                   </span>
                   <span class="hotspot-tooltip">
                     <strong>Johtosarja &amp; NTC-anturi</strong>
-                    <em>12V herätekytkentä ja tarkka lämpöanturi</em>
+                    <em>12 V kytkentä ja tarkka NTC-lämpöanturi</em>
                   </span>
                 </button>
               </div>
@@ -508,7 +516,7 @@
             Suomessa kehitetty ja kenttätestattu mikroprosessoriohjattu lämmitysjärjestelmä sähkö- ja hybridiautoille.
           </div>
           <p class="product-desc-body">
-            LidAid asennetaan huomaamattomasti latausluukun sisärakenteisiin. Ohut, joustava silikonilämpöelementti lämmittää luukun salpamekanismin ja tiivisteet ilman ulkoisia muutoksia auton pintaan. Laite tarkkailee ulkolämpötilaa ja kytkeytyy automaattisesti päälle vain pakkasella.
+            LidAidin lämmityselementti asennetaan huomaamattomasti latausluukun sisärakenteisiin. Pieni, latausluukkuun sopiva lämpöelementti lämmittää luukun salpamekanismia ja tiivisteitä ilman auton ulkopintaan tehtäviä muutoksia. Laite mittaa ympäristön lämpötilaa NTC-lämpöanturilla ja ohjaa lämmitystä automaattisesti. Lämmitys katkeaa anturin lämpötilan saavuttaessa +4 °C.
           </p>
 
           <ul class="product-benefits-list">
@@ -516,13 +524,13 @@
               <div class="benefit-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <span><strong>Täysin automaattinen:</strong> Kytkeytyy pois päältä, kun lämpötila ylittää +4 °C.</span>
+              <span><strong>Automaattinen lämpötilanohjaus:</strong> Mittaa lämpötilaa NTC-lämpöanturilla ja katkaisee lämmityksen anturin lämpötilan saavuttaessa +4 °C.</span>
             </li>
             <li class="benefit-item">
               <div class="benefit-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <span><strong>Turvallinen 12 V -järjestelmä:</strong> Ei vaikuta korkeajänniteakkuun eikä auton tehdastakuuseen.</span>
+              <span><strong>12 V sähköjärjestelmä:</strong> Ohjainyksikkö kytketään auton 12 V sähköjärjestelmään asennusohjeen mukaisesti — ei tarvitse suoraa kytkentää auton korkeajänniteakustoon.</span>
             </li>
             <li class="benefit-item">
               <div class="benefit-icon">
@@ -564,12 +572,12 @@
                 <span id="compatModelName">Skoda Enyaq iV (50, 60, 80, 85, vRS) &amp; Superb / Octavia iV</span>
               </div>
               <p id="compatModelText">
-                Enyaqissa latausluukun salpamekanismi on erittäin altis nuoskalumen ja alijäähtyneen veden jäätymiselle. LidAidin ultraohut lämpökalvo asennetaan suoraan luukun sisäpintaan vesivalumareitin taakse. Kytkentä tapahtuu turvallisesti auton 12 V -herätevirtaan — ei vaikuta korkeajänniteakkuun eikä auton tehdastakuuseen.
+                Erityisesti auton etuosassa tai altistuvassa kohdassa sijaitseva latausluukku voi olla altis nuoskalumen ja alijäähtyneen veden aiheuttamalle jäätymiselle. LidAidin pieni lämmityselementti asennetaan latausluukun sisärakenteisiin. Ohjainyksikkö kytketään auton 12 V sähköjärjestelmään asennusohjeen mukaisesti — laite ei tarvitse suoraa kytkentää auton korkeajänniteakustoon.
               </p>
               <div class="compat-result-footer">
                 <div class="compat-tag">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                  <span>12 V -herätevirta</span>
+                  <span>12 V sähköjärjestelmä</span>
                 </div>
                 <div class="compat-tag">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -642,12 +650,12 @@
                   <span class="sim-kpi-val" id="simElementTemp">+60 °C (Täysteho)</span>
                 </div>
                 <div class="sim-feedback-item">
-                  <span class="sim-kpi-label">Akun suojaus &amp; virta</span>
-                  <span class="sim-kpi-val" id="simPowerUsage">~20 W (Vain auton ollessa hereillä)</span>
+                  <span class="sim-kpi-label">Virransyöttö &amp; teho</span>
+                  <span class="sim-kpi-val" id="simPowerUsage">noin 20 W (12 V DC, auton akusta)</span>
                 </div>
               </div>
               <div class="sim-feedback-desc" id="tempElementState">
-                <strong>Kova pakkanen:</strong> Mikroprosessori ohjaa silikonilämpöelementtiä tehokkaasti sulattaen luukun tiivisteen ja vapauttaen lukitussalvan sohjosta ja jäästä.
+                <strong>Kova pakkanen:</strong> Mikroprosessori ohjaa kutistesukalla suojattua lämmityselementtiä automaattisesti pitäen latausluukun salvan ja tiivisteet sulana. Pitkäaikaisessa pakkaspysäköinnissä suosittelemme 12 V ylläpitolaturia.
               </div>
             </div>
           </div>
@@ -689,15 +697,15 @@
             <ul class="specs-list">
               <li>
                 <span class="spec-name">Käyttöjännite</span>
-                <span class="spec-val">12–16 VDC</span>
-              </li>
-              <li>
-                <span class="spec-name">Lepovirta</span>
-                <span class="spec-val">40 mA</span>
+                <span class="spec-val">12 V DC, auton akusta</span>
               </li>
               <li>
                 <span class="spec-name">Lämmitysteho</span>
-                <span class="spec-val">Keskimäärin ~20 W (elementti 50 W)</span>
+                <span class="spec-val">noin 20 W</span>
+              </li>
+              <li>
+                <span class="spec-name">Automaattinen katkaisu</span>
+                <span class="spec-val">+4 °C (NTC-lämpöanturin mittaamana)</span>
               </li>
               <li>
                 <span class="spec-name">Lämpötilan säätöväli</span>
@@ -714,32 +722,46 @@
             </ul>
           </div>
 
+          <!-- Power Supply & 12V Battery Maintenance Advisory -->
+          <div class="tech-advisory-box" id="lidaidBatteryAdvisory">
+            <div class="tech-advisory-header">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <h3>Virransyöttö ja suositus akun ylläpitoon</h3>
+            </div>
+            <p class="advisory-p1">
+              LidAid voi toimia myös auton ollessa pysäköitynä ja sammutettuna. Lämmityksen ollessa päällä se ottaa tarvitsemansa energian auton 12 V akusta. Lämmitys katkeaa automaattisesti lämpöanturin lämpötilan saavuttaessa +4 °C, esimerkiksi lämpimässä autotallissa tai pysäköintihallissa.
+            </p>
+            <p class="advisory-p2">
+              <strong>Suositus akun ylläpitoon:</strong> Suosittelemme auton 12 V akun ylläpitolaturin käyttöä erityisesti pitkäaikaisessa pakkaspysäköinnissä, sillä LidAid ottaa lämmitykseen tarvitsemansa energian auton 12 V akusta. Ylläpitolaturin käytössä tulee noudattaa auton valmistajan ohjeita. LidAidissa ei ole akun jännitteen mittausta eikä akun alijännitteeseen perustuvaa lämmityksen katkaisua.
+            </p>
+          </div>
+
           <!-- In-The-Box Contents -->
           <div class="package-contents-card">
             <div class="package-header">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              <h3>Pakkauksen toimitussisältö (Plug-and-play)</h3>
+              <h3>Pakkauksen toimitussisältö</h3>
             </div>
             <div class="package-grid">
               <div class="package-item">
                 <span class="package-check" aria-hidden="true">✓</span>
-                <div><strong>LidAid-ohjainyksikkö</strong> alumiinikotelossa portaattomalla säädöllä</div>
+                <div><strong>LidAid-ohjainyksikkö</strong> kestävässä muovikotelossa, portaattomalla säädöllä</div>
               </div>
               <div class="package-item">
                 <span class="package-check" aria-hidden="true">✓</span>
-                <div><strong>Joustava silikonilämpöelementti</strong> teippi- ja anturipinnalla</div>
+                <div><strong>Kestävä, kutistesukalla suojattu lämmityselementti</strong> ja lämpöanturi</div>
               </div>
               <div class="package-item">
                 <span class="package-check" aria-hidden="true">✓</span>
-                <div><strong>Täydellinen kytkentäsarja</strong>, asennusliittimet ja sulakepesä</div>
+                <div><strong>Kytkentätarvikkeet</strong>, asennusliittimet ja sulakepesä</div>
               </div>
               <div class="package-item">
                 <span class="package-check" aria-hidden="true">✓</span>
-                <div><strong>Suomenkielinen selkeä asennusohje</strong> kytkentäkaavioineen</div>
+                <div><strong>Selkeä suomenkielinen asennusohje</strong> johtokaavioineen</div>
               </div>
               <div class="package-item">
                 <span class="package-check" aria-hidden="true">✓</span>
-                <div><strong>2 vuoden tehdastakuu</strong> ja keksijän suora puhelintuki</div>
+                <div><strong>Kahden vuoden valmistajan takuu</strong> ja suora puhelintuki tuotteen kehittäjältä</div>
               </div>
             </div>
           </div>
@@ -753,7 +775,7 @@
                   <div class="price-amount">249,00 €</div>
                   <span class="price-vat">sis. alv 25,5 %</span>
                 </div>
-                <span class="price-subtext">Lisäksi postikulu 9,90 € Suomessa. Ulkomaan lähetyksessä postikulu vahvistetaan erikseen.</span>
+                <span class="price-subtext">Toimituskulut Manner-Suomeen 9,90 € / tilaus. Useamman tuotteen tilauksissa ja ulkomaan toimituksissa toimituskulut vahvistetaan tarvittaessa erikseen.</span>
               </div>
             </div>
             <div class="product-action-group">
@@ -798,7 +820,7 @@
         <h2 class="section-title">Perävaunun takavalokytkin (TBS)</h2>
         <div class="small-border"></div>
         <p class="section-subtitle">
-          Mallisuojattu suomalainen kytkinlaite, jolla kytket perävaunun takavalot kätevästi peruutusvaloksi ilman, että vetoauton takasumuvalo syttyy häikäisemään.
+          Mallisuojattu suomalainen kytkinlaite, jonka avulla perävaunuun erikseen asennettuja valoja voidaan käyttää työ- ja peruutusvaloina ilman, että auton oma häikäisevä takasumuvalo kytkeytyy päälle.
         </p>
       </div>
 
@@ -876,7 +898,7 @@
                   </span>
                 </button>
 
-                <button type="button" class="hotspot-pin" style="top: 84%; left: 46.5%;" aria-label="Rakenneosa: Takavalojen johtimet" aria-expanded="false" data-title="12V Johtosarja" data-desc="Liitetään suoraan takavaloihin mukana tulevilla rosvoliittimillä.">
+                <button type="button" class="hotspot-pin" style="top: 84%; left: 46.5%;" aria-label="Rakenneosa: Takavalojen johtimet" aria-expanded="false" data-title="12 V Johtosarja" data-desc="Asennetaan perävaunun takaosan johtimiin mukana toimitettavilla asennustarvikkeilla.">
                   <span class="hotspot-pulse" aria-hidden="true"></span>
                   <span class="hotspot-circle" aria-hidden="true">
                     <svg class="hotspot-icon" width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -916,7 +938,7 @@
             Turvallista ja vaivatonta peruuttamista pimeällä pihalla, mökkitiellä ja työmaalla.
           </div>
           <p class="product-desc-body">
-            TBS-takavalokytkin ratkaisee klassisen ongelman: perävaunua peruutettaessa taakse ei näe mitään. Kytkimen avulla voit käyttää perävaunun omia takavaloja työ- ja peruutusvalona ilman, että auton oma häikäisevä takasumuvalo kytkeytyy päälle.
+            TBS-takavalokytkin ratkaisee tutun ongelman: perävaunua peruutettaessa näkyvyys taakse voi olla heikko. Kytkimen avulla voidaan käyttää perävaunuun erikseen asennettuja valoja työ- ja peruutusvaloina ilman, että auton oma häikäisevä takasumuvalo kytkeytyy päälle.
           </p>
 
           <ul class="product-benefits-list">
@@ -936,9 +958,20 @@
               <div class="benefit-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <span><strong>Helppo asennus:</strong> Asennetaan auton peräkonttiin verhoilun taakse suoraan takavaloliittimiin mukana tulevilla tarvikkeilla.</span>
+              <span><strong>Helppo asennus:</strong> TBS-kytkin asennetaan perävaunun takaosan johtimiin mukana toimitettavilla asennustarvikkeilla ja asennusohjeen mukaisesti.</span>
             </li>
           </ul>
+
+          <!-- TBS Off-Road Usage Notice -->
+          <div class="tech-advisory-box tbs-usage-notice" id="tbsUsageNotice">
+            <div class="tech-advisory-header">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <h3>Käyttötarkoitus</h3>
+            </div>
+            <p>
+              TBS:n erillisten työ- ja peruutusvalojen käyttö on tarkoitettu piha- ja yksityisalueille, ei yleisessä tieliikenteessä käytettäväksi.
+            </p>
+          </div>
 
           <!-- TBS Video Demonstration -->
           <div class="product-video-block">
@@ -1008,7 +1041,7 @@
           <div class="package-contents-card">
             <div class="package-header">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              <h3>Pakkauksen toimitussisältö (Plug-and-play)</h3>
+              <h3>Pakkauksen toimitussisältö</h3>
             </div>
             <div class="package-grid">
               <div class="package-item">
@@ -1029,7 +1062,7 @@
               </div>
               <div class="package-item">
                 <span class="package-check" aria-hidden="true">✓</span>
-                <div><strong>2 vuoden valmistajan takuu</strong> ja suora tekninen asennustuki</div>
+                <div><strong>24 kuukauden valmistajan takuu</strong> ja suora tekninen asennustuki</div>
               </div>
             </div>
           </div>
@@ -1043,7 +1076,7 @@
                   <div class="price-amount">149,00 €</div>
                   <span class="price-vat">sis. alv 25,5 %</span>
                 </div>
-                <span class="price-subtext">Lisäksi postikulu 9,90 € Suomessa. Ulkomaan lähetyksessä postikulu vahvistetaan erikseen.</span>
+                <span class="price-subtext">Toimituskulut Manner-Suomeen 9,90 € / tilaus. Useamman tuotteen tilauksissa ja ulkomaan toimituksissa toimituskulut vahvistetaan tarvittaessa erikseen.</span>
               </div>
             </div>
             <div class="product-action-group">
@@ -1165,7 +1198,7 @@
           </div>
           <h3>3. Nopea Posti-toimitus Sipoosta</h3>
           <p>
-            Paketti lähetetään 1–2 arkipäivässä Postin seurantakoodilla (postikulu 9,90 € Suomessa; ulkomaan lähetyksessä postikulu vahvistetaan erikseen). Mukana täydelliset asennustarvikkeet ja selkeät suomenkieliset ohjeet.
+            Varastossa olevat tuotteet lähetetään yleensä 1–2 arkipäivän kuluessa. Lähetykselle toimitetaan Postin seurantakoodi. Toimituskulut Manner-Suomeen 9,90 € / tilaus. Useamman tuotteen tilauksissa ja ulkomaan toimituksissa toimituskulut vahvistetaan tarvittaessa erikseen.
           </p>
         </div>
       </div>
@@ -1173,7 +1206,7 @@
       <div class="process-guarantee-bar">
         <div class="guarantee-pill">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span><strong>2 vuoden valmistajan takuu</strong> kaikkiin laitteisiin</span>
+          <span><strong>24 kuukauden valmistajan takuu</strong> kaikkiin laitteisiin</span>
         </div>
         <div class="guarantee-pill">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -1219,7 +1252,7 @@
               <strong>Webaston &amp; Eberspächerin kauko-ohjain (CSW-1):</strong>
               <span>Ohjaa autosi lisälämmitintä suoraan auton omalla alkuperäisavaimella ilman kalliita erillislaitteita. Valmistettu ja testattu Sipoossa.</span>
               <div class="csw-meta-row">
-                <span class="csw-shipping-note">+ postikulu 9,90 € (ulkomaille vahvistetaan erikseen)</span>
+                <span class="csw-shipping-note">Toimituskulut Manner-Suomeen 9,90 € / tilaus (useamman tuotteen ja ulkomaan tilauksissa vahvistetaan erikseen)</span>
                 <a href="#yhteystiedot" class="csw-order-link" onclick="selectInquiryProduct('Webaston kauko-ohjain CSW-1')">Tilaa CSW-1 →</a>
               </div>
             </div>
@@ -1245,7 +1278,7 @@
           <div class="story-quote-card">
             <div class="story-quote-mark" aria-hidden="true">❝</div>
             <blockquote>
-              "Kyllästyin nyrkillä hakkaamiseen ja kuumailmapuhaltimella sulattamiseen pakkasaamuina. Tiesin, että tämän täytyy pystyä tekemään fiksusti, luotettavasti ja ilman, että auton takuut vaarantuvat."
+              "Kyllästyin nyrkillä hakkaamiseen ja kuumailmapuhaltimella sulattamiseen pakkasaamuina. Tiesin, että tämän täytyy pystyä tekemään fiksusti, luotettavasti ja siististi latausluukun sisärakenteisiin asennettuna."
             </blockquote>
             <div class="story-author-tag">
               <img
@@ -1358,7 +1391,7 @@
       <div class="faq-accordion">
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false" aria-controls="faqAnswer1">
-            <span>Purkaako LidAid auton akun, jos auto seisoo pakkasessa pitkään?</span>
+            <span>Miten LidAid käyttää auton 12 V akkua pakkaspysäköinnissä?</span>
             <span class="faq-icon-arrow" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </span>
@@ -1366,7 +1399,7 @@
           <div class="faq-answer" id="faqAnswer1">
             <div class="faq-answer-inner">
               <p>
-                Ei pura. LidAid kytketään auton 12 V -herätevirtaan, joten se toimii vain, kun auto on 'hereillä' tai latauksessa. Lisäksi mikroprosessori katkaisee lämmityksen automaattisesti, kun ympäristön lämpötila nousee yli +4 °C. Jos auto seisoo pitempään kuin kaksi vuorokautta, suosittelemme käyttämään 12 V -akkulaturia.
+                LidAid voi toimia myös auton ollessa pysäköitynä ja sammutettuna, ja lämmityksen ollessa päällä se ottaa tarvitsemansa energian (noin 20 W) auton 12 V akusta. Lämmitys katkeaa automaattisesti NTC-lämpöanturin lämpötilan saavuttaessa +4 °C, esimerkiksi lämpimässä autotallissa tai pysäköintihallissa. LidAidissa ei ole akun jännitteen mittausta eikä alijännitteeseen perustuvaa lämmityksen katkaisua, joten suosittelemme auton 12 V akun ylläpitolaturin käyttöä erityisesti pitkäaikaisessa pakkaspysäköinnissä auton valmistajan ohjeiden mukaisesti.
               </p>
             </div>
           </div>
@@ -1398,7 +1431,7 @@
           <div class="faq-answer" id="faqAnswer3">
             <div class="faq-answer-inner">
               <p>
-                Takavalokytkintä ei ole hyväksytty yleiseen tieliikennekäyttöön. Laitteen voi laillisesti kytkeä päälle vasta, kun olet yleisen tieliikenteen ulkopuolella, kuten mökkitiellä, työmaalla, puistoalueella tai omassa pihassa. Maantiellä ajettaessa laite pidetään kytkettynä pois.
+                TBS:n erillisten työ- ja peruutusvalojen käyttö on tarkoitettu piha- ja yksityisalueille, ei yleisessä tieliikenteessä käytettäväksi. Maantiellä ajettaessa laite pidetään kytkettynä pois.
               </p>
             </div>
           </div>
@@ -1415,6 +1448,22 @@
             <div class="faq-answer-inner">
               <p>
                 Laite on suunniteltu henkilöautojen 12 voltin järjestelmään. Laite voidaan kuitenkin asentaa 24 voltin järjestelmään lisäämällä plusjohtoon 1 watin etuvastus, jonka arvo on 300 ohmia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faqAnswer5">
+            <span>Vaikuttaako LidAid-asennus auton tehdastakuuseen?</span>
+            <span class="faq-icon-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer" id="faqAnswer5">
+            <div class="faq-answer-inner">
+              <p>
+                LidAid kytketään auton 12 V sähköjärjestelmään asennusohjeen mukaisesti eikä vaadi suoraa kytkentää auton korkeajänniteakustoon. Emme kuitenkaan voi ottaa kantaa siihen, miten kukin auton valmistaja suhtautuu jälkiasennettavaan lisälaitteeseen, joten mahdollisen vaikutuksen selvittäminen auton tehdastakuuseen jää asiakkaan vastuulle.
               </p>
             </div>
           </div>
@@ -1504,16 +1553,19 @@
           <div class="contact-obsidian-footer">
             <div class="obsidian-perk">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>2 vuoden tehdastakuu</strong> &amp; 14 vrk palautusoikeus</span>
+              <span><strong>Takuu: 24 kuukautta</strong> &amp; 14 vrk palautusoikeus</span>
             </div>
             <div class="obsidian-perk">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>Lähetys 1–2 arkipäivässä</strong> Postin seurantakoodilla</span>
+              <span><strong>Nopea Posti-toimitus</strong> (yleensä 1–2 arkipäivässä)</span>
             </div>
             <div class="obsidian-perk">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               <span><strong>Ei välikäsiä</strong> — suora tuki sähköinsinööriltä</span>
             </div>
+            <p class="warranty-legal-note" id="warrantyLegalNote">
+              Takuu kattaa takuuehtojen mukaiset materiaali- ja valmistusvirheet normaalissa käytössä. Takuu ei rajoita kuluttajan lakisääteisiä oikeuksia.
+            </p>
           </div>
         </div>
 
@@ -1570,7 +1622,7 @@
                 </select>
               </div>
               <p class="form-pricing-note" id="formPricingNote">
-                Hinnat sisältävät alv 25,5 %. Lisäksi postikulu 9,90 € Suomessa — ulkomaan lähetyksessä postikulu vahvistetaan erikseen.
+                Kaikki hinnat sisältävät arvonlisäveron 25,5 %. Toimituskulut Manner-Suomeen 9,90 € / tilaus. Useamman tuotteen tilauksissa ja ulkomaan toimituksissa toimituskulut vahvistetaan tarvittaessa erikseen.
               </p>
             </div>
 
@@ -1690,6 +1742,7 @@
             <li>Pohjanniityntie 15, 04130 Sipoo</li>
             <li>Puh: <a href="tel:0443069752">044 306 9752</a></li>
             <li>S-posti: <a href="mailto:info@qeino.fi">info@qeino.fi</a></li>
+            <li>Verkkosivut: <a href="https://qeino.fi">www.qeino.fi</a></li>
             <li>
               <button type="button" class="footer-copy-email-btn" onclick="copyEmailAddress()">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -1747,7 +1800,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="assets/js/i18n.js?v=8"></script>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/i18n.js?v=9"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

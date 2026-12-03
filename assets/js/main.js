@@ -544,7 +544,7 @@ function initQeinoApp() {
         winterSimCard.classList.remove('sim-state-frost', 'sim-state-slush', 'sim-state-standby');
       }
 
-      if (val > 4) {
+      if (val >= 4) {
         const s = states?.standby;
         tempDisplay.style.color = '#059669';
         if (winterSimCard) winterSimCard.classList.add('sim-state-standby');
@@ -552,11 +552,11 @@ function initQeinoApp() {
           simPowerFill.style.width = '0%';
           simPowerFill.style.background = '#10B981';
         }
-        if (simPowerPercent) simPowerPercent.textContent = s?.percent || '0 % (Lepotila • Akku suojattu)';
-        if (tempStatus) tempStatus.innerHTML = `<span class="status-dot-pulse" style="background:#10B981; box-shadow:0 0 8px #10B981;"></span><span>${s?.status || 'Lauha / Kesätila: Virta katkaistu (0 W)'}</span>`;
-        if (simElementTemp) simElementTemp.textContent = s?.element || 'Lepotilassa (0 W)';
-        if (simPowerUsage) simPowerUsage.textContent = s?.power || '0 W (Ei kuormita akkua lainkaan)';
-        if (tempElementState) tempElementState.innerHTML = s?.desc || '<strong>Automaattinen virransäästö:</strong> Kun ulkolämpötila nousee yli +4 °C, mikroprosessori katkaisee elementin virransyötön kokonaan. Akkua ei pureta koskaan turhaan.';
+        if (simPowerPercent) simPowerPercent.textContent = s?.percent || '0 % (Lämmitys katkaistu)';
+        if (tempStatus) tempStatus.innerHTML = `<span class="status-dot-pulse" style="background:#10B981; box-shadow:0 0 8px #10B981;"></span><span>${s?.status || 'Lämpötila +4 °C tai yli: Lämmitys katkaistu'}</span>`;
+        if (simElementTemp) simElementTemp.textContent = s?.element || 'Katkaistu (0 W)';
+        if (simPowerUsage) simPowerUsage.textContent = s?.power || '0 W (Lämmitys katkaistu)';
+        if (tempElementState) tempElementState.innerHTML = s?.desc || '<strong>Automaattinen katkaisu (+4 °C):</strong> Lämmitys katkeaa automaattisesti NTC-lämpöanturin lämpötilan saavuttaessa +4 °C, esimerkiksi lämpimässä autotallissa tai pysäköintihallissa.';
       } else if (val >= -4) {
         const s = states?.slush;
         tempDisplay.style.color = '#0284C7';
@@ -568,8 +568,8 @@ function initQeinoApp() {
         if (simPowerPercent) simPowerPercent.textContent = s?.percent || '68 % (Ylläpitolämpö)';
         if (tempStatus) tempStatus.innerHTML = `<span class="status-dot-pulse" style="background:#0284C7; box-shadow:0 0 8px #0284C7;"></span><span>${s?.status || 'Pikkupakkanen / kostea sohjokeli'}</span>`;
         if (simElementTemp) simElementTemp.textContent = s?.element || '+45 °C (Ylläpitolämpö)';
-        if (simPowerUsage) simPowerUsage.textContent = s?.power || '~15 W (Vain auton ollessa hereillä)';
-        if (tempElementState) tempElementState.innerHTML = s?.desc || '<strong>Sohjo- ja nollakeli:</strong> Elementti tuottaa tasaisen ylläpitolämmön (+45 °C), joka pitää luukun reunan, tiivisteen ja lukitustapin täysin vapaana sohjosta ja alijäähtyneestä vedestä.';
+        if (simPowerUsage) simPowerUsage.textContent = s?.power || 'noin 20 W (12 V DC, auton akusta)';
+        if (tempElementState) tempElementState.innerHTML = s?.desc || '<strong>Nuoskalumi ja pikkupakkanen:</strong> Pieni lämmityselementti lämmittää luukun salpamekanismia ja tiivisteitä estäen sohjon ja alijäähtyneen veden jäätymisen. Lämmitys voi toimia myös auton ollessa pysäköitynä.';
       } else {
         const s = states?.frost;
         tempDisplay.style.color = '#1D4ED8';
@@ -578,11 +578,11 @@ function initQeinoApp() {
           simPowerFill.style.width = '100%';
           simPowerFill.style.background = 'linear-gradient(90deg, #1D4ED8 0%, #3B82F6 60%, #F59E0B 100%)';
         }
-        if (simPowerPercent) simPowerPercent.textContent = s?.percent || '100 % (Täysteho sulatus)';
+        if (simPowerPercent) simPowerPercent.textContent = s?.percent || '100 % (Täystehosulatus)';
         if (tempStatus) tempStatus.innerHTML = `<span class="status-dot-pulse" style="background:#3B82F6; box-shadow:0 0 8px #3B82F6;"></span><span>${s?.status || 'Kova pakkanen: Täysteholämmitys'}</span>`;
-        if (simElementTemp) simElementTemp.textContent = s?.element || '+65 °C (Täysteho sulatus)';
-        if (simPowerUsage) simPowerUsage.textContent = s?.power || '~20 W (Vain auton ollessa hereillä)';
-        if (tempElementState) tempElementState.innerHTML = s?.desc || '<strong>Täysteholämmitys:</strong> Mikroprosessori ohjaa lämmitystä portaattomasti jopa +65 °C asti estäen luukun ja latauspistoolin kiinnijäätymisen paukkupakkasillakin.';
+        if (simElementTemp) simElementTemp.textContent = s?.element || '+65 °C (Täystehosulatus)';
+        if (simPowerUsage) simPowerUsage.textContent = s?.power || 'noin 20 W (12 V DC, auton akusta)';
+        if (tempElementState) tempElementState.innerHTML = s?.desc || '<strong>Kova pakkanen:</strong> Mikroprosessori ohjaa kutistesukalla suojattua lämmityselementtiä automaattisesti pitäen latausluukun salvan ja tiivisteet sulana. Pitkäaikaisessa pakkaspysäköinnissä suosittelemme 12 V ylläpitolaturia.';
       }
     };
 

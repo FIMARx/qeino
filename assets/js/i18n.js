@@ -26,9 +26,9 @@
           tag: '−15 °C testattu',
           title: 'LidAid-latausluukunlämmitin',
           desc: 'Mikroprosessoriohjattu automaattilämmitin pitää sähköauton ja hybridin latausluukun ja pistokkeen sulana kovissakin pakkasissa.',
-          s1l: 'Virrankulutus', s1v: '~20 W',
-          s2l: 'Säätöalue', s2v: '+45...+65°C',
-          s3l: 'Katkaisu', s3v: '> +4°C autom.',
+          s1l: 'Lämmitysteho', s1v: 'noin 20 W',
+          s2l: 'Käyttöjännite', s2v: '12 V DC',
+          s3l: 'Katkaisu', s3v: '+4 °C autom.',
           href: '#lidaid',
           cta: 'Tutustu LidAidiin tarkemmin'
         },
@@ -37,7 +37,7 @@
           alt: 'Perävaunun takavalokytkin TBS-231-L ohjainyksikkö',
           tag: 'PRH-mallisuojattu',
           title: 'Perävaunun takavalokytkin (TBS)',
-          desc: 'Mallisuojattu kytkinlaite muuttaa perävaunun omat takavalot tehokkaiksi peruutusvaloiksi ilman häikäisevää takasumuvaloa.',
+          desc: 'Mallisuojattu kytkinlaite perävaunuun erikseen asennettujen työ- ja peruutusvalojen ohjaukseen piha- ja yksityisalueilla ilman auton takasumuvalon syttymistä.',
           s1l: 'Käyttöjännite', s1v: '12 VDC',
           s2l: 'Kuormitus', s2v: 'Maks. 5 A',
           s3l: 'Mallit', s3v: 'LED & Hehku',
@@ -63,67 +63,67 @@
       },
       simStates: {
         standby: {
-          percent: '0 % (Lepotila • Akku suojattu)',
-          status: 'Lauha / Kesätila: Virta katkaistu (0 W)',
-          element: 'Lepotilassa (0 W)',
-          power: '0 W (Ei kuormita akkua lainkaan)',
-          desc: '<strong>Automaattinen virransäästö:</strong> Kun ulkolämpötila nousee yli +4 °C, mikroprosessori katkaisee elementin virransyötön kokonaan. Akkua ei pureta koskaan turhaan.'
+          percent: '0 % (Lämmitys katkaistu)',
+          status: 'Lämpötila +4 °C tai yli: Lämmitys katkaistu',
+          element: 'Katkaistu (0 W)',
+          power: '0 W (Lämmitys katkaistu)',
+          desc: '<strong>Automaattinen katkaisu (+4 °C):</strong> Lämmitys katkeaa automaattisesti NTC-lämpöanturin lämpötilan saavuttaessa +4 °C, esimerkiksi lämpimässä autotallissa tai pysäköintihallissa.'
         },
         slush: {
           percent: '68 % (Ylläpitolämpö)',
           status: 'Pikkupakkanen / kostea sohjokeli',
           element: '+45 °C (Ylläpitolämpö)',
-          power: '~15 W (Vain auton ollessa hereillä)',
-          desc: '<strong>Sohjo- ja nollakeli:</strong> Elementti tuottaa tasaisen ylläpitolämmön (+45 °C), joka pitää luukun reunan, tiivisteen ja lukitustapin täysin vapaana sohjosta ja alijäähtyneestä vedestä.'
+          power: 'noin 20 W (12 V DC, auton akusta)',
+          desc: '<strong>Nuoskalumi ja pikkupakkanen:</strong> Pieni lämmityselementti lämmittää luukun salpamekanismia ja tiivisteitä estäen sohjon ja alijäähtyneen veden jäätymisen. Lämmitys voi toimia myös auton ollessa pysäköitynä.'
         },
         frost: {
           percent: '100 % (Täystehosulatus)',
           status: 'Kova pakkanen: Täysteholämmitys',
           element: '+65 °C (Täystehosulatus)',
-          power: '~20 W (Vain auton ollessa hereillä)',
-          desc: '<strong>Täysteholämmitys:</strong> Mikroprosessori ohjaa lämmitystä portaattomasti jopa +65 °C asti estäen luukun ja latauspistoolin kiinnijäätymisen paukkupakkasillakin.'
+          power: 'noin 20 W (12 V DC, auton akusta)',
+          desc: '<strong>Kova pakkanen:</strong> Mikroprosessori ohjaa kutistesukalla suojattua lämmityselementtiä automaattisesti pitäen latausluukun salvan ja tiivisteet sulana. Pitkäaikaisessa pakkaspysäköinnissä suosittelemme 12 V ylläpitolaturia.'
         }
       },
       compatData: {
         skoda: {
           title: 'Skoda Enyaq iV (50, 60, 80, 85, vRS) & Superb / Octavia iV',
-          desc: 'Enyaqissa latausluukun salpamekanismi on erittäin altis nuoskalumen ja alijäähtyneen veden jäätymiselle. LidAidin ultraohut lämpökalvo asennetaan suoraan luukun sisäpintaan vesivalumareitin taakse. Kytkentä tapahtuu turvallisesti auton 12 V -herätevirtaan — ei vaikuta korkeajänniteakkuun eikä auton tehdastakuuseen.',
+          desc: 'Erityisesti auton etuosassa tai altistuvassa kohdassa sijaitseva latausluukku voi olla altis nuoskalumen ja alijäähtyneen veden aiheuttamalle jäätymiselle. LidAidin pieni lämmityselementti asennetaan latausluukun sisärakenteisiin. Ohjainyksikkö kytketään auton 12 V sähköjärjestelmään asennusohjeen mukaisesti — laite ei tarvitse suoraa kytkentää auton korkeajänniteakustoon.',
           productVal: 'LidAid-latausluukunlämmitin (Skoda)',
           btnText: 'Valitse LidAid Skodalle & pyydä tarjous'
         },
         vw: {
           title: 'Volkswagen ID.3, ID.4, ID.5, ID.7, ID. Buzz & Passat / Golf GTE',
-          desc: 'VW:n MEB-pohjaisissa sähköautoissa (ID-sarja) latausluukku kerää herkästi sohjoa ajoviiman mukana. LidAidin termostaattiohjattu lämmitin pitää luukun reunan ja lukitustapin täysin sulana ilman pelkoa 12 V -akun tyhjenemisestä.',
+          desc: 'VW:n MEB-pohjaisissa sähköautoissa (ID-sarja) latausluukku kerää herkästi sohjoa ajoviiman mukana. LidAidin pieni, termostaattiohjattu lämmityselementti asennetaan latausluukun sisärakenteisiin, ja lämmitys katkeaa automaattisesti anturin lämpötilan saavuttaessa +4 °C.',
           productVal: 'LidAid-latausluukunlämmitin (Volkswagen)',
           btnText: 'Valitse LidAid Volkswagenille & pyydä tarjous'
         },
         cupra: {
           title: 'Cupra Born, Tavascan, Terramar & Formentor / Leon e-Hybrid',
-          desc: 'Cupran sähkö- ja hybridimalleissa latausluukun tiiviste ja lukitusjousi toimivat luotettavasti läpi talven. Ohut silikonielementti mahtuu huomaamattomasti luukun kotelon sisälle ilman pintamuutoksia.',
+          desc: 'Cupran sähkö- ja hybridimalleissa latausluukun tiiviste ja lukitusjousi toimivat luotettavasti läpi talven. Pieni, kutistesukalla suojattu lämmityselementti mahtuu huomaamattomasti luukun sisärakenteisiin ilman auton ulkopintaan tehtäviä muutoksia.',
           productVal: 'LidAid-latausluukunlämmitin (Cupra / SEAT)',
           btnText: 'Valitse LidAid Cupralle & pyydä tarjous'
         },
         audi: {
           title: 'Audi Q4 e-tron, Q8 e-tron, e-tron GT & TFSI e -lataushybridit',
-          desc: 'Täysin yhteensopiva Audin sähköisen luukun mekanismin kanssa. Lämmitin ehkäisee servo- ja lukitusmoottorin ylikuormittumisen, kun jää ei pääse estämään luukun avausliikettä.',
+          desc: 'Soveltuu Audin sähköisen luukun mekanismiin. Lämmityselementti asennetaan luukun sisärakenteisiin ja auttaa ehkäisemään salpa- ja avausmekanismin jäätymistä pakkasella.',
           productVal: 'LidAid-latausluukunlämmitin (Audi)',
           btnText: 'Valitse LidAid Audille & pyydä tarjous'
         },
         bmw: {
           title: 'BMW iX3, i4, iX, i5, i7, iX1 & 330e, 530e, 225xe -mallit',
-          desc: 'BMW:n sähköisissä luukuissa LidAid suojaa luukun mekaanisen painallussalvan jäätymiseltä. Älykäs mikrokontrolleri kytkeytyy automaattisesti pois päältä lämpötilan noustessa yli +4 °C.',
+          desc: 'BMW:n sähköisissä luukuissa LidAid lämmittää luukun salpamekanismia ja tiivisteitä. NTC-lämpöanturi katkaisee lämmityksen automaattisesti lämpötilan saavuttaessa +4 °C.',
           productVal: 'LidAid-latausluukunlämmitin (BMW)',
           btnText: 'Valitse LidAid BMW:lle & pyydä tarjous'
         },
         hyundai: {
           title: 'Hyundai Ioniq 5 / 6, Kona Electric & Kia EV6 / EV9, Niro EV',
-          desc: 'Korealaisissa 800 V -arkkitehtuurin autoissa LidAid kytkeytyy erilliseen 12 V -apujärjestelmään, joten pikalatausominaisuudet ja ajoakun takuu säilyvät 100 % koskemattomina.',
+          desc: 'Korealaisissa 800 V -arkkitehtuurin autoissa LidAidin ohjainyksikkö kytketään auton 12 V sähköjärjestelmään asennusohjeen mukaisesti. Laite ei tarvitse suoraa kytkentää auton korkeajänniteakustoon.',
           productVal: 'LidAid-latausluukunlämmitin (Hyundai / Kia)',
           btnText: 'Valitse LidAid Hyundai/Kialle & pyydä tarjous'
         },
         other: {
           title: 'Kaikki muut Type 2 & CCS -sähköautot ja ladattavat hybridit',
-          desc: 'LidAid on universaalisti asennettavissa käytännössä mihin tahansa 12 V -sähköjärjestelmällä varustettuun sähköautoon tai hybridiin.',
+          desc: 'LidAid on universaalisti asennettavissa käytännössä mihin tahansa 12 V sähköjärjestelmällä varustettuun sähköautoon tai hybridiin. Ohjainyksikkö kytketään auton 12 V järjestelmään asennusohjeen mukaisesti ilman suoraa kytkentää korkeajänniteakustoon.',
           productVal: 'LidAid-latausluukunlämmitin (Muu automalli)',
           btnText: 'Valitse LidAid autollesi & pyydä tarjous'
         }
@@ -164,9 +164,9 @@
           tag: 'Testad vid −15 °C',
           title: 'LidAid laddluckevärmare',
           desc: 'Mikroprocessorstyrd automatisk värmare som håller elbilens och laddhybridens laddlucka och kontakt isfria även i sträng kyla.',
-          s1l: 'Effekt', s1v: '~20 W',
-          s2l: 'Reglerområde', s2v: '+45...+65°C',
-          s3l: 'Frånslag', s3v: '> +4°C autom.',
+          s1l: 'Värmeeffekt', s1v: 'ca 20 W',
+          s2l: 'Driftspänning', s2v: '12 V DC',
+          s3l: 'Frånslag', s3v: '+4 °C autom.',
           href: '#lidaid',
           cta: 'Läs mer om LidAid'
         },
@@ -175,7 +175,7 @@
           alt: 'Släpvagnens bakljusbrytare TBS-231-L, styrenhet',
           tag: 'Mönsterskyddad i Finland',
           title: 'Släpvagnens bakljusbrytare (TBS)',
-          desc: 'Mönsterskyddad brytarenhet som förvandlar släpets egna bakljus till effektiva backljus utan att bilens bländande bakre dimljus tänds.',
+          desc: 'Mönsterskyddad brytarenhet för separat monterade arbets- och backljus på släpvagnen på gårds- och privatmark utan att bilens bakre dimljus tänds.',
           s1l: 'Driftspänning', s1v: '12 VDC',
           s2l: 'Belastning', s2v: 'Max 5 A',
           s3l: 'Modeller', s3v: 'LED & Glöd',
@@ -201,67 +201,67 @@
       },
       simStates: {
         standby: {
-          percent: '0 % (Viloläge • Batteriskydd)',
-          status: 'Milt väder / Sommarläge: Ström bruten (0 W)',
-          element: 'I viloläge (0 W)',
-          power: '0 W (Belastar inte batteriet alls)',
-          desc: '<strong>Automatisk strömbesparing:</strong> När utomhustemperaturen stiger över +4 °C bryter mikroprocessorn strömmen till värmeelementet helt. Batteriet laddas aldrig ur i onödan.'
+          percent: '0 % (Uppvärmning avstängd)',
+          status: 'Temperatur +4 °C eller högre: Uppvärmning avstängd',
+          element: 'Avstängd (0 W)',
+          power: '0 W (Uppvärmning avstängd)',
+          desc: '<strong>Automatiskt frånslag (+4 °C):</strong> Uppvärmningen bryts automatiskt när NTC-temperaturgivaren når +4 °C, till exempel i ett varmt garage eller parkeringshus.'
         },
         slush: {
           percent: '68 % (Underhållsvärme)',
           status: 'Lätt frost / fuktigt slaskväder',
           element: '+45 °C (Underhållsvärme)',
-          power: '~15 W (Endast när bilen är vaken)',
-          desc: '<strong>Slask och nollgradigt:</strong> Elementet ger en jämn underhållsvärme (+45 °C) som håller luckans kant, tätning och låspinne helt fria från blötsnö och underkylt vatten.'
+          power: 'ca 20 W (12 V DC, från bilens batteri)',
+          desc: '<strong>Blötsnö och lätt kyla:</strong> Det lilla värmeelementet värmer luckans låsmekanism och tätningar och motverkar fastfrysning av blötsnö och underkylt vatten. Kan även fungera när bilen är parkerad.'
         },
         frost: {
           percent: '100 % (Full avfrostning)',
           status: 'Sträng kyla: Full värmeeffekt',
           element: '+65 °C (Full avfrostning)',
-          power: '~20 W (Endast när bilen är vaken)',
-          desc: '<strong>Full värmeeffekt:</strong> Mikroprocessorn reglerar värmen steglöst upp till +65 °C och förhindrar att laddluckan och laddhandtaget fryser fast även i smällkall vinter.'
+          power: 'ca 20 W (12 V DC, från bilens batteri)',
+          desc: '<strong>Sträng kyla:</strong> Mikroprocessorn styr det krympslangsskyddade värmeelementet automatiskt och håller laddluckans lås och tätningar isfria. Vid längre kallparkering rekommenderar vi en 12 V underhållsladdare.'
         }
       },
       compatData: {
         skoda: {
           title: 'Skoda Enyaq iV (50, 60, 80, 85, vRS) & Superb / Octavia iV',
-          desc: 'På Enyaq är laddluckans låsmekanism mycket utsatt för blötsnö och underkylt regn som fryser till is. LidAids ultratunna värmefolie monteras direkt på luckans insida bakom vattenavrinningen. Ansluts säkert till bilens 12 V-styrsignal — påverkar varken högvoltsbatteriet eller nybilsgarantin.',
+          desc: 'Särskilt laddluckor placerade framtill eller på utsatta ställen kan vara benägna att frysa fast vid blötsnö och underkylt vatten. LidAids lilla värmeelement monteras i laddluckans inre struktur. Styrenheten ansluts till bilens 12 V elsystem enligt monteringsanvisningen — ingen direkt anslutning till högvoltsbatteriet krävs.',
           productVal: 'LidAid-latausluukunlämmitin (Skoda)',
           btnText: 'Välj LidAid för Skoda & begär offert'
         },
         vw: {
           title: 'Volkswagen ID.3, ID.4, ID.5, ID.7, ID. Buzz & Passat / Golf GTE',
-          desc: 'I VW:s MEB-baserade elbilar (ID-serien) samlas lätt slask runt laddluckan i fartvinden. LidAids termostatstyrda värmare håller luckans kant och låspinne helt isfria utan risk att tömma 12 V-batteriet.',
+          desc: 'I VW:s MEB-baserade elbilar (ID-serien) samlas lätt slask runt laddluckan i fartvinden. LidAids lilla, termostatstyrda värmeelement monteras i laddluckans inre struktur och stänger automatiskt av sig när givarens temperatur når +4 °C.',
           productVal: 'LidAid-latausluukunlämmitin (Volkswagen)',
           btnText: 'Välj LidAid för Volkswagen & begär offert'
         },
         cupra: {
           title: 'Cupra Born, Tavascan, Terramar & Formentor / Leon e-Hybrid',
-          desc: 'På Cupras el- och hybridmodeller håller LidAid laddluckans tätning och låsfjäder driftsäkra hela vintern. Det tunna silikonelementet ryms diskret inuti luckhuset utan synliga ändringar.',
+          desc: 'På Cupras el- och hybridmodeller håller LidAid laddluckans tätning och låsmekanism driftsäkra genom vintern. Det lilla krympslangsskyddade värmeelementet ryms diskret i luckans inre struktur utan yttre ingrepp.',
           productVal: 'LidAid-latausluukunlämmitin (Cupra / SEAT)',
           btnText: 'Välj LidAid för Cupra & begär offert'
         },
         audi: {
           title: 'Audi Q4 e-tron, Q8 e-tron, e-tron GT & TFSI e-laddhybrider',
-          desc: 'Helt kompatibel med Audis elektriska laddlucka. Värmaren förhindrar att servo- och låsmotorn överbelastas genom att hålla mekanismen fri från is.',
+          desc: 'Anpassad för Audis laddluckemekanism. Det lilla värmeelementet monteras i luckans inre struktur och motverkar fastfrysning av lås- och öppningsmekanismen i kyla.',
           productVal: 'LidAid-latausluukunlämmitin (Audi)',
           btnText: 'Välj LidAid för Audi & begär offert'
         },
         bmw: {
           title: 'BMW iX3, i4, iX, i5, i7, iX1 & 330e, 530e, 225xe',
-          desc: 'På BMW:s modeller skyddar LidAid laddluckans mekaniska trycklås mot fastfrysning. Den smarta mikrokontrollern stänger automatiskt av sig när temperaturen stiger över +4 °C.',
+          desc: 'På BMW:s modeller värmer LidAid laddluckans låsmekanism och tätningar. NTC-temperaturgivaren bryter uppvärmningen automatiskt när temperaturen når +4 °C.',
           productVal: 'LidAid-latausluukunlämmitin (BMW)',
           btnText: 'Välj LidAid för BMW & begär offert'
         },
         hyundai: {
           title: 'Hyundai Ioniq 5 / 6, Kona Electric & Kia EV6 / EV9, Niro EV',
-          desc: 'I koreanska 800 V-bilar ansluts LidAid till det separata 12 V-systemet, så snabbladdning och batterigaranti förblir 100 % opåverkade.',
+          desc: 'I koreanska 800 V-bilar ansluts LidAids styrenhet till bilens 12 V elsystem enligt monteringsanvisningen. Enheten kräver ingen direkt anslutning till bilens högvoltsbatteri.',
           productVal: 'LidAid-latausluukunlämmitin (Hyundai / Kia)',
           btnText: 'Välj LidAid för Hyundai/Kia & begär offert'
         },
         other: {
           title: 'Alla övriga Type 2- och CCS-elbilar samt laddhybrider',
-          desc: 'LidAid har en universell design och kan installeras i praktiskt taget alla elbilar och laddhybrider med 12 V-system.',
+          desc: 'LidAid kan installeras universellt i praktiskt taget alla elbilar och laddhybrider med 12 V elsystem, utan direkt anslutning till högvoltsbatteriet.',
           productVal: 'LidAid-latausluukunlämmitin (Muu automalli)',
           btnText: 'Välj LidAid för din bil & begär offert'
         }
@@ -302,9 +302,9 @@
           tag: '−15 °C tested',
           title: 'LidAid Charge Port Heater',
           desc: 'Microprocessor-controlled automatic heater that keeps EV and plug-in hybrid charge flaps and connectors ice-free even in extreme Arctic cold.',
-          s1l: 'Power draw', s1v: '~20 W',
-          s2l: 'Temp range', s2v: '+45...+65°C',
-          s3l: 'Auto shut-off', s3v: '> +4°C auto',
+          s1l: 'Heating power', s1v: 'approx. 20 W',
+          s2l: 'Voltage', s2v: '12 V DC',
+          s3l: 'Auto shut-off', s3v: '+4 °C auto',
           href: '#lidaid',
           cta: 'Explore LidAid in detail'
         },
@@ -313,7 +313,7 @@
           alt: 'Trailer taillight switch TBS-231-L controller unit',
           tag: 'Design-Protected in Finland',
           title: 'Trailer Taillight Switch (TBS)',
-          desc: 'Design-protected Finnish switch unit that turns your trailer’s own taillights into effective reversing lights without blinding rear fog-light glare.',
+          desc: 'Design-protected Finnish switch unit for operating separately installed trailer work and reversing lights on private yards without turning on the car’s rear fog lamp.',
           s1l: 'Voltage', s1v: '12 VDC',
           s2l: 'Max load', s2v: 'Max 5 A',
           s3l: 'Models', s3v: 'LED & Bulb',
@@ -339,67 +339,67 @@
       },
       simStates: {
         standby: {
-          percent: '0% (Standby • Battery Protected)',
-          status: 'Mild / Summer Mode: Power Off (0 W)',
-          element: 'Standby (0 W)',
-          power: '0 W (Zero battery drain)',
-          desc: '<strong>Automatic Power Saving:</strong> Whenever ambient temperature rises above +4 °C, the microprocessor cuts heater power completely. Your 12 V battery is never drained unnecessarily.'
+          percent: '0% (Heating Off)',
+          status: 'Temperature +4 °C or above: Heating Off',
+          element: 'Off (0 W)',
+          power: '0 W (Heating off)',
+          desc: '<strong>Automatic Cutoff (+4 °C):</strong> Heating switches off automatically when the NTC thermal sensor reaches +4 °C, such as in a heated garage or indoor parking facility.'
         },
         slush: {
           percent: '68% (Maintenance Heat)',
           status: 'Light Frost / Wet Slush Conditions',
           element: '+45 °C (Maintenance Heat)',
-          power: '~15 W (Only while vehicle is awake)',
-          desc: '<strong>Slush & Freezing Rain:</strong> The element delivers steady maintenance heat (+45 °C), keeping the flap edges, weather seal, and latch pin completely clear of wet snow and freezing sleet.'
+          power: 'approx. 20 W (12 V DC, from car battery)',
+          desc: '<strong>Wet Snow & Light Frost:</strong> The compact heating element warms the latch mechanism and weather seals, preventing slush and freezing rain from icing over. Can also operate while parked.'
         },
         frost: {
           percent: '100% (Full Defrost Power)',
           status: 'Severe Frost: Full Heating Active',
           element: '+65 °C (Full Defrost)',
-          power: '~20 W (Only while vehicle is awake)',
-          desc: '<strong>Full Heating Output:</strong> The microprocessor regulates the flexible silicone element steplessly up to +65 °C, preventing the flap and charging plug from freezing shut even in sub-Arctic cold.'
+          power: 'approx. 20 W (12 V DC, from car battery)',
+          desc: '<strong>Severe Frost:</strong> The microprocessor regulates the heat-shrink-protected heating element automatically to keep the flap latch and seals ice-free. For extended cold-weather parking, we recommend a 12 V maintenance charger.'
         }
       },
       compatData: {
         skoda: {
           title: 'Skoda Enyaq iV (50, 60, 80, 85, vRS) & Superb / Octavia iV',
-          desc: 'On the Enyaq, the charge flap latch mechanism is notoriously prone to freezing in wet snow and sleet. LidAid’s ultra-thin heating film installs cleanly inside the flap cavity behind the water channel. It connects safely to the vehicle’s 12 V wake-up feed — with zero effect on the HV battery or factory warranty.',
+          desc: 'Charge ports located at the front or exposed areas are especially prone to freezing from wet snow and supercooled water. LidAid’s compact heating element installs inside the charge flap structure, and the controller connects to the vehicle’s 12 V electrical system per the installation manual — no direct connection to the high-voltage battery is needed.',
           productVal: 'LidAid-latausluukunlämmitin (Skoda)',
           btnText: 'Select LidAid for Skoda & request quote'
         },
         vw: {
           title: 'Volkswagen ID.3, ID.4, ID.5, ID.7, ID. Buzz & Passat / Golf GTE',
-          desc: 'On VW MEB-platform EVs (ID. series), road spray and slush easily pack around the charge port flap. LidAid’s thermostat-controlled heater keeps the flap perimeter and locking pin completely ice-free without risking 12 V battery drain.',
+          desc: 'On VW MEB-platform EVs (ID. series), road spray and slush easily pack around the charge port flap. LidAid’s compact, thermostat-controlled heating element installs inside the flap structure and shuts off automatically when the sensor reaches +4 °C.',
           productVal: 'LidAid-latausluukunlämmitin (Volkswagen)',
           btnText: 'Select LidAid for Volkswagen & request quote'
         },
         cupra: {
           title: 'Cupra Born, Tavascan, Terramar & Formentor / Leon e-Hybrid',
-          desc: 'For Cupra EVs and plug-in hybrids, LidAid keeps the flap seal and spring latch operating effortlessly all winter long. The slim silicone heating element tucks invisibly inside the housing with zero exterior modifications.',
+          desc: 'For Cupra EVs and plug-in hybrids, LidAid keeps the flap seal and latch operating reliably throughout winter. The compact heat-shrink-protected element fits discreetly inside the flap structure with zero exterior modifications.',
           productVal: 'LidAid-latausluukunlämmitin (Cupra / SEAT)',
           btnText: 'Select LidAid for Cupra & request quote'
         },
         audi: {
           title: 'Audi Q4 e-tron, Q8 e-tron, e-tron GT & TFSI e Plug-in Hybrids',
-          desc: 'Fully compatible with Audi’s motorized and push-latch charge flaps. It prevents servo and actuator overload by keeping ice from jamming the opening mechanism.',
+          desc: 'Suited for Audi charge flap mechanisms. The compact heating element installs inside the flap structure and helps prevent the latch and opening mechanism from freezing in winter conditions.',
           productVal: 'LidAid-latausluukunlämmitin (Audi)',
           btnText: 'Select LidAid for Audi & request quote'
         },
         bmw: {
           title: 'BMW iX3, i4, iX, i5, i7, iX1 & 330e, 530e, 225xe',
-          desc: 'On BMW models, LidAid protects the push-to-open flap latch from freezing solid. The intelligent microcontroller shuts off automatically whenever temperatures climb above +4 °C.',
+          desc: 'On BMW models, LidAid warms the charge flap latch mechanism and seals. The NTC thermal sensor shuts heating off automatically when temperature reaches +4 °C.',
           productVal: 'LidAid-latausluukunlämmitin (BMW)',
           btnText: 'Select LidAid for BMW & request quote'
         },
         hyundai: {
           title: 'Hyundai Ioniq 5 / 6, Kona Electric & Kia EV6 / EV9, Niro EV',
-          desc: 'On Korean 800 V EVs, LidAid connects exclusively to the separate 12 V auxiliary circuit, keeping ultra-fast charging and traction battery warranties 100% untouched.',
+          desc: 'On Korean 800 V EVs, the LidAid controller connects to the vehicle’s 12 V electrical system per the installation manual. No direct connection to the high-voltage battery pack is required.',
           productVal: 'LidAid-latausluukunlämmitin (Hyundai / Kia)',
           btnText: 'Select LidAid for Hyundai/Kia & request quote'
         },
         other: {
           title: 'All Other Type 2 & CCS Electric Vehicles and Plug-in Hybrids',
-          desc: 'LidAid installs universally in virtually any EV or plug-in hybrid with a 12 V auxiliary system.',
+          desc: 'LidAid installs universally in virtually any EV or plug-in hybrid with a 12 V electrical system, with no direct connection to the high-voltage traction battery.',
           productVal: 'LidAid-latausluukunlämmitin (Muu automalli)',
           btnText: 'Select LidAid for your car & request quote'
         }
@@ -467,14 +467,14 @@
         ['.hero-switch-btn[data-hero-product="tbs"]', 'Bakljusbrytare TBS'],
 
         // Trust Ribbon
-        ['.trust-ribbon .trust-item:nth-child(1) h3', '2 års fabriksgaranti'],
+        ['.trust-ribbon .trust-item:nth-child(1) h3', '24 mån. tillverkargaranti'],
         ['.trust-ribbon .trust-item:nth-child(1) p', 'Finskt kvalitetsarbete direkt från tillverkaren i Sibbo.'],
         ['.trust-ribbon .trust-item:nth-child(2) h3', '14 dagars nöjdhetsgaranti'],
         ['.trust-ribbon .trust-item:nth-child(2) p', 'Full returrätt enligt konsumentskyddslagen.'],
-        ['.trust-ribbon .trust-item:nth-child(3) h3', 'I lager i Sibbo'],
-        ['.trust-ribbon .trust-item:nth-child(3) p', 'Skickas inom 1–2 vardagar med spårningskod.'],
-        ['.trust-ribbon .trust-item:nth-child(4) h3', 'Säker för 12 V-batteriet'],
-        ['.trust-ribbon .trust-item:nth-child(4) p', 'Smart automatisk avstängning över +4 °C skyddar batteriet.'],
+        ['.trust-ribbon .trust-item:nth-child(3) h3', 'Snabb Posti-leverans från Sibbo'],
+        ['.trust-ribbon .trust-item:nth-child(3) p', 'Lagervaror skickas normalt inom 1–2 vardagar med spårningskod.'],
+        ['.trust-ribbon .trust-item:nth-child(4) h3', 'Automatiskt +4 °C frånslag'],
+        ['.trust-ribbon .trust-item:nth-child(4) p', 'NTC-temperaturgivaren bryter uppvärmningen vid +4 °C.'],
 
         // LidAid Section
         ['#lidaid .section-title', 'LidAid laddluckevärmare'],
@@ -486,18 +486,18 @@
         ['#lidaidHotspots .hotspot-pin:nth-child(3) strong', 'Temperaturreglage'],
         ['#lidaidHotspots .hotspot-pin:nth-child(3) em', 'Steglös justering +45 ... +65 °C'],
         ['#lidaidHotspots .hotspot-pin:nth-child(4) strong', 'Kabelhärva & NTC-givare'],
-        ['#lidaidHotspots .hotspot-pin:nth-child(4) em', '12 V-styrsignal och exakt temperaturgivare'],
+        ['#lidaidHotspots .hotspot-pin:nth-child(4) em', '12 V-anslutning och exakt NTC-temperaturgivare'],
         ['#zoomBadge span', 'Förstora bild'],
         ['#lidaid .media-quote-text', '"Uppfinnaren från Sibbo löste elbilisternas vinterplåga – termostatstyrd värmare håller laddluckan fungerande även i sträng kyla."'],
         ['#lidaid .media-article-link span', 'Läs hela artikeln i Ilta-Sanomat (FI)'],
         ['#lidaid .product-lead-text', 'Ett mikroprocessorstyrt värmesystem utvecklat och fälttestat i Finland för elbilar och laddhybrider.'],
-        ['#lidaid .product-desc-body', 'LidAid monteras helt dolt i laddluckans inre struktur. Det tunna, flexibla silikonelementet värmer luckans låsmekanism och tätningar utan några synliga ingrepp i bilens kaross. Enheten övervakar utomhustemperaturen och aktiveras automatiskt först när kylan kommer.'],
+        ['#lidaid .product-desc-body', 'LidAids värmeelement monteras diskret i laddluckans inre struktur. Det lilla värmeelementet passar i laddluckan och värmer låsmekanismen och tätningarna utan yttre ingrepp i bilen. Enheten mäter omgivningstemperaturen med en NTC-temperaturgivare och styr uppvärmningen automatiskt. Uppvärmningen bryts när givarens temperatur når +4 °C.'],
 
         // Compatibility
         ['.compat-header-title span', 'Kompatibilitet med olika bilmärken'],
         ['.compat-badge', 'Passar alla Type 2 / CCS-bilar'],
         ['.compat-chip[data-brand="other"]', 'Alla andra märken'],
-        ['.compat-result-footer .compat-tag:nth-child(1) span', '12 V-styrsignal'],
+        ['.compat-result-footer .compat-tag:nth-child(1) span', '12 V elsystem'],
         ['.compat-result-footer .compat-tag:nth-child(2) span', 'Montering ca 30–45 min'],
 
         // Winter Sim
@@ -511,7 +511,7 @@
         ['.sim-temp-meta', 'Simulerad utomhustemperatur'],
         ['.sim-gauge-head > span:first-child', 'Värmeelementets effekt'],
         ['.sim-feedback-item:nth-child(1) .sim-kpi-label', 'Värmeelement'],
-        ['.sim-feedback-item:nth-child(2) .sim-kpi-label', 'Batteriskydd & effekt'],
+        ['.sim-feedback-item:nth-child(2) .sim-kpi-label', 'Strömförsörjning & effekt'],
 
         // LidAid Video
         ['#lidaid .video-title', 'Testvideo: Luckan vattenbegjuten över natten vid −15 °C'],
@@ -522,24 +522,28 @@
         // LidAid Specs & Package & Pricing
         ['#lidaid .specs-title span', 'Tekniska data (LidAid)'],
         ['#lidaid .specs-list li:nth-child(1) .spec-name', 'Driftspänning'],
-        ['#lidaid .specs-list li:nth-child(2) .spec-name', 'Viloström'],
-        ['#lidaid .specs-list li:nth-child(3) .spec-name', 'Värmeeffekt'],
-        ['#lidaid .specs-list li:nth-child(3) .spec-val', 'I snitt ~20 W (element 50 W)'],
+        ['#lidaid .specs-list li:nth-child(1) .spec-val', '12 V DC, från bilens batteri'],
+        ['#lidaid .specs-list li:nth-child(2) .spec-name', 'Värmeeffekt'],
+        ['#lidaid .specs-list li:nth-child(2) .spec-val', 'ca 20 W'],
+        ['#lidaid .specs-list li:nth-child(3) .spec-name', 'Automatiskt frånslag'],
+        ['#lidaid .specs-list li:nth-child(3) .spec-val', '+4 °C (mätt av NTC-givare)'],
         ['#lidaid .specs-list li:nth-child(4) .spec-name', 'Temperaturområde'],
         ['#lidaid .specs-list li:nth-child(5) .spec-name', 'Drifttemperatur'],
         ['#lidaid .specs-list li:nth-child(6) .spec-name', 'Kapslingens mått'],
-        ['#lidaid .package-header h3', 'Förpackningens innehåll (Plug-and-play)'],
+        ['#lidaidBatteryAdvisory h3', 'Strömförsörjning och rekommendation för batteriunderhåll'],
+        ['#lidaidBatteryAdvisory .advisory-p1', 'LidAid kan även fungera när bilen är parkerad och avstängd. När uppvärmningen är aktiv tar den sin energi från bilens 12 V-batteri. Uppvärmningen bryts automatiskt när temperaturgivaren når +4 °C, till exempel i ett varmt garage eller parkeringshus.'],
+        ['#lidaid .package-header h3', 'Förpackningens innehåll'],
         ['#lidaid .price-label', 'Pris & Beställning'],
         ['#lidaid .price-amount', '249,00 €'],
         ['#lidaid .price-vat', 'inkl. moms 25,5 %'],
-        ['#lidaid .price-subtext', 'Frakt 9,90 € inom Finland. För utlandsleveranser bekräftas fraktkostnaden separat.'],
+        ['#lidaid .price-subtext', 'Frakt inom Fastlandsfinland 9,90 € / beställning. Vid beställning av flera produkter eller utlandsleveranser bekräftas fraktkostnaden separat vid behov.'],
         ['#lidaid .pricing-action-box .btn-primary span', 'Beställ / Begär offert'],
         ['#lidaidManualBtn span', 'Ladda ner manual (PDF)'],
         ['#lidaid .manual-group-label', 'Officiella installations- och bruksanvisningar:'],
 
         // TBS Section
         ['#takavalokytkin .section-title', 'Släpvagnens bakljusbrytare (TBS)'],
-        ['#takavalokytkin .section-subtitle', 'Mönsterskyddad finsk brytarenhet som låter dig tända släpvagnens bakljus som praktiskt backljus utan att dragbilens bakre dimljus tänds och bländar.'],
+        ['#takavalokytkin .section-subtitle', 'Mönsterskyddad finsk brytarenhet som gör att separat monterade lampor på släpvagnen kan användas som arbets- och backljus utan att bilens eget bländande bakre dimljus tänds.'],
         ['.model-selector-label', 'Välj släpvagnens ljustyp:'],
         ['.tbs-model-tab[data-model="TBS-231-L"] .tbs-tab-sub', 'För LED-bakljus • 149,00 €'],
         ['.tbs-model-tab[data-model="TBS-221"] .tbs-tab-sub', 'För glödlampor • 149,00 €'],
@@ -553,7 +557,9 @@
         ['#tbsHotspots .hotspot-pin:nth-child(4) em', '12 V-inkoppling utan 13-polig kontakt'],
         ['#takavalokytkin .zoom-hint span', 'Förstora bild'],
         ['#takavalokytkin .product-lead-text', 'Trygg och enkel backning på mörka gårdar, stugvägar och arbetsplatser.'],
-        ['#takavalokytkin .product-desc-body', 'TBS bakljusbrytare löser det klassiska problemet: när du backar med släpvagn i mörker ser du ingenting bakåt. Med brytaren kan du använda släpets egna bakljus som arbets- och backbelysning utan att bilens eget bländande dimbakljus tänds.'],
+        ['#takavalokytkin .product-desc-body', 'TBS bakljusbrytare löser ett välbekant problem: vid backning med släpvagn kan sikten bakåt vara svag. Med brytaren kan separat monterade lampor på släpvagnen användas som arbets- och backljus utan att bilens eget bländande dimbakljus tänds.'],
+        ['#tbsUsageNotice h3', 'Användningsområde'],
+        ['#tbsUsageNotice p', 'Användningen av separata arbets- och backljus med TBS är avsedd för gårdsplaner och privata områden, inte för användning i allmän vägtrafik.'],
         ['#takavalokytkin .video-title', 'Demovideo: Bakljusen tänds med varningsblinkers i mörker'],
         ['#takavalokytkin .video-badge', 'Äkta fälttest'],
         ['#takavalokytkin .video-play-label', 'Spela demonstration (0:17)'],
@@ -569,11 +575,11 @@
         ['#takavalokytkin .specs-list li:nth-child(4) .spec-val', 'Tvåläges vippbrytare (ON / OFF)'],
         ['#takavalokytkin .specs-list li:nth-child(5) .spec-name', 'Tillverkningsland'],
         ['#takavalokytkin .specs-list li:nth-child(5) .spec-val', 'Finland (Sibbo)'],
-        ['#takavalokytkin .package-header h3', 'Förpackningens innehåll (Plug-and-play)'],
+        ['#takavalokytkin .package-header h3', 'Förpackningens innehåll'],
         ['#takavalokytkin .price-label', 'Pris & Beställning (TBS-231-L & TBS-221)'],
         ['#takavalokytkin .price-amount', '149,00 €'],
         ['#takavalokytkin .price-vat', 'inkl. moms 25,5 %'],
-        ['#takavalokytkin .price-subtext', 'Frakt 9,90 € inom Finland. För utlandsleveranser bekräftas fraktkostnaden separat.'],
+        ['#takavalokytkin .price-subtext', 'Frakt inom Fastlandsfinland 9,90 € / beställning. Vid beställning av flera produkter eller utlandsleveranser bekräftas fraktkostnaden separat vid behov.'],
         ['#takavalokytkin .pricing-action-box .btn-primary span', 'Beställ / Begär offert'],
         ['#tbsManualBtnText', 'Ladda ner manual (PDF)'],
         ['#takavalokytkin .manual-group-label', 'Officiella installations- och bruksanvisningar:'],
@@ -592,8 +598,8 @@
         ['.process-step-card:nth-child(1) h3', '1. Välj produkt & kontakta oss'],
         ['.process-step-card:nth-child(2) h3', '2. Bekräftelse & tydlig faktura'],
         ['.process-step-card:nth-child(2) p', 'Vi bekräftar beställningen via e-post. Privatkunder betalar säkert via banköverföring eller MobilePay, och företag får officiell e-faktura (14 dagar netto).'],
-        ['.process-step-card:nth-child(3) h3', '3. Snabb leverans från Sibbo'],
-        ['.process-step-card:nth-child(3) p', 'Paketet skickas inom 1–2 vardagar med spårningskod (frakt 9,90 € inom Finland; vid utlandsleverans bekräftas fraktkostnaden separat). Kompletta monteringstillbehör och tydliga instruktioner ingår.'],
+        ['.process-step-card:nth-child(3) h3', '3. Snabb Posti-leverans från Sibbo'],
+        ['.process-step-card:nth-child(3) p', 'Lagervaror skickas normalt inom 1–2 vardagar med Posti-spårningskod. Frakt inom Fastlandsfinland 9,90 € / beställning. Vid beställning av flera produkter eller utlandsleveranser bekräftas fraktkostnaden separat vid behov.'],
 
         // Founder Story
         ['#tarina .section-title', 'Berättelsen bakom Qeino'],
@@ -601,9 +607,9 @@
         ['.csw-badge', 'Finns även'],
         ['.csw-content strong', 'Fjärrstyrning för Webasto & Eberspächer (CSW-1):'],
         ['.csw-content > span', 'Styr bilens bränslevärmare direkt med bilens egen originalnyckel utan dyra tilläggsdosor. Tillverkad och testad i Sibbo.'],
-        ['.csw-shipping-note', '+ frakt 9,90 € (utlandsfrakt bekräftas separat)'],
+        ['.csw-shipping-note', 'Frakt Fastlandsfinland 9,90 € / beställning (flera produkter/utland bekräftas separat)'],
         ['.csw-order-link', 'Beställ CSW-1 →'],
-        ['.story-quote-card blockquote', '"Jag tröttnade på att banka med knytnäven och tina laddluckan med varmluftspistol kalla vintermorgnar. Jag visste att det måste gå att lösa smart, pålitligt och utan att äventyra bilens garanti."'],
+        ['.story-quote-card blockquote', '"Jag tröttnade på att banka med knytnäven och tina laddluckan med varmluftspistol kalla vintermorgnar. Jag visste att det måste gå att lösa smart, pålitligt och snyggt dolt i laddluckans inre struktur."'],
 
         // B2B
         ['#jalleenmyyjat .section-title', 'Vi samarbetar även med bilhandlare och verkstäder'],
@@ -626,13 +632,15 @@
         // FAQ
         ['#ukk .section-title', 'Frågor och svar'],
         ['#ukk .section-subtitle', 'Här hittar du svar på de vanligaste frågorna om installation, funktion och garantier.'],
-        ['.faq-item:nth-child(1) .faq-question > span:first-child', 'Laddar LidAid ur bilens batteri om bilen står länge i kylan?'],
-        ['.faq-item:nth-child(1) .faq-answer p', 'Nej. LidAid kopplas till bilens 12 V-styrsignal och fungerar därför endast när bilen är "vaken" eller laddas. Dessutom stänger mikroprocessorn automatiskt av uppvärmningen när utomhustemperaturen överstiger +4 °C. Om bilen står parkerad längre än två dygn rekommenderar vi att använda en 12 V-batteriladdare.'],
+        ['.faq-item:nth-child(1) .faq-question > span:first-child', 'Hur använder LidAid bilens 12 V-batteri vid kallparkering?'],
+        ['.faq-item:nth-child(1) .faq-answer p', 'LidAid kan även fungera när bilen är parkerad och avstängd, och under uppvärmning tar den sin energi (ca 20 W) från bilens 12 V-batteri. Uppvärmningen bryts automatiskt när NTC-temperaturgivaren når +4 °C, t.ex. i ett varmt garage. LidAid har ingen mätning av batterispänning eller underspänningsskydd, så vi rekommenderar en 12 V underhållsladdare vid långvarig kallparkering enligt biltillverkarens anvisningar.'],
         ['.faq-item:nth-child(2) .faq-question > span:first-child', 'Hur väljer jag rätt modell av bakljusbrytaren (TBS-231-L eller TBS-221)?'],
         ['.faq-item:nth-child(3) .faq-question > span:first-child', 'Får bakljusbrytaren användas i vanlig vägtrafik?'],
-        ['.faq-item:nth-child(3) .faq-answer p', 'Bakljusbrytaren är inte godkänd för allmän vägtrafik. Enheten får endast slås på utanför allmän väg, till exempel på stugväg, byggarbetsplats, gårdsplan eller parkområde. Vid körning på landsväg ska enheten vara avstängd.'],
+        ['.faq-item:nth-child(3) .faq-answer p', 'Användningen av separata arbets- och backljus med TBS är avsedd för gårdsplaner och privata områden, inte för användning i allmän vägtrafik. Vid körning på allmän väg ska enheten hållas avstängd.'],
         ['.faq-item:nth-child(4) .faq-question > span:first-child', 'Fungerar bakljusbrytaren i ett 24-voltssystem?'],
         ['.faq-item:nth-child(4) .faq-answer p', 'Enheten är konstruerad för personbilars 12-voltssystem. Den kan dock installeras i ett 24-voltssystem genom att lägga till ett förkopplingsmotstånd på 300 ohm (1 W) i plusledningen.'],
+        ['.faq-item:nth-child(5) .faq-question > span:first-child', 'Påverkar LidAid-installationen bilens fabriksgaranti?'],
+        ['.faq-item:nth-child(5) .faq-answer p', 'LidAid ansluts till bilens 12 V elsystem enligt monteringsanvisningen och kräver ingen direkt anslutning till högvoltsbatteriet. Vi kan dock inte uttala oss om hur respektive biltillverkare ställer sig till eftermonterade tillbehör; det är kundens ansvar att kontrollera eventuell inverkan på bilens fabriksgaranti.'],
 
         // Contact
         ['#yhteystiedot .section-title', 'Kontakt och beställningsförfrågningar'],
@@ -665,7 +673,8 @@
         ['#inquiryProduct option[value="Webaston kauko-ohjain CSW-1"]', 'Webasto fjärrstyrning CSW-1 — 129,00 €'],
         ['#inquiryProduct option[value="Jälleenmyynti & tukkuhinnasto"]', 'Återförsäljning & grossistprislista (B2B)'],
         ['#inquiryProduct option[value="Yleinen tiedustelu"]', 'Annan fråga eller monteringsstöd'],
-        ['#formPricingNote', 'Priserna inkluderar moms 25,5 %. Frakt 9,90 € tillkommer inom Finland — för utlandsleveranser bekräftas fraktkostnaden separat.'],
+        ['#formPricingNote', 'Alla priser inkluderar moms 25,5 %. Frakt inom Fastlandsfinland 9,90 € / beställning. Vid beställning av flera produkter eller utlandsleveranser bekräftas fraktkostnaden separat vid behov.'],
+        ['#warrantyLegalNote', 'Garantin (24 månader) täcker material- och tillverkningsfel enligt garantivillkoren vid normal användning. Garantin begränsar inte konsumentens lagstadgade rättigheter.'],
         ['label[for="inquiryPhone"]', 'Telefonnummer'],
         ['.form-row .label-hint', 'valfritt'],
         ['label[for="inquiryMessage"]', 'Meddelande eller fråga'],
@@ -689,7 +698,7 @@
         ['.footer-col:nth-child(3) h2', 'Kontaktuppgifter'],
         ['.footer-col:nth-child(3) .footer-links li:nth-child(2)', 'Pohjanniityntie 15, 04130 Sibbo, Finland'],
         ['.footer-copy-email-btn span', 'Kopiera e-postadress'],
-        ['.footer-col:nth-child(3) .footer-links li:nth-child(6) a', 'Återförsäljarsamarbete'],
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(7) a', 'Återförsäljarsamarbete'],
         ['.footer-bottom > div:first-child', '© 2026 Qeino Oy. Alla rättigheter förbehållna.'],
         ['.made-in-finland span', '🇫🇮 Finsk kvalitet och design'],
         ['.mobile-bar-btn.call-btn span', 'Ring uppfinnaren'],
@@ -700,24 +709,25 @@
         ['.hero-badges .hero-badge-item:nth-child(1) .hero-badge-text', '100 % designade &amp;<br>testade i Finland'],
         ['.hero-badges .hero-badge-item:nth-child(2) .hero-badge-text', 'Tål sträng nordisk<br>kyla (−40 °C)'],
         ['.hero-badges .hero-badge-item:nth-child(3) .hero-badge-text', 'Säker &amp; enkel för<br>12 V-system'],
-        ['#lidaid .benefit-item:nth-child(1) span', '<strong>Helt automatisk:</strong> Stängs av automatiskt när temperaturen överstiger +4 °C.'],
-        ['#lidaid .benefit-item:nth-child(2) span', '<strong>Säkert 12 V-system:</strong> Påverkar varken högvoltsbatteriet eller bilens fabriksgaranti.'],
+        ['#lidaid .benefit-item:nth-child(1) span', '<strong>Automatisk temperaturstyrning:</strong> Mäter temperaturen med en NTC-givare och bryter uppvärmningen när givaren når +4 °C.'],
+        ['#lidaid .benefit-item:nth-child(2) span', '<strong>12 V elsystem:</strong> Styrenheten ansluts till bilens 12 V elsystem enligt monteringsanvisningen — ingen direkt anslutning till högvoltsbatteriet krävs.'],
         ['#lidaid .benefit-item:nth-child(3) span', '<strong>Justerbar temperatur:</strong> Steglös inställning +45 °C ... +65 °C efter behov.'],
-        ['#lidaid .package-item:nth-child(1) > div', '<strong>LidAid-styrenhet</strong> i aluminiumkapsling med steglös reglering'],
-        ['#lidaid .package-item:nth-child(2) > div', '<strong>Flexibelt silikonelement</strong> med fästtejp och givaryta'],
-        ['#lidaid .package-item:nth-child(3) > div', '<strong>Komplett kabelsats</strong>, anslutningsdon och säkringshållare'],
+        ['#lidaidBatteryAdvisory .advisory-p2', '<strong>Rekommendation för batteriunderhåll:</strong> Vi rekommenderar att använda en 12 V underhållsladdare särskilt vid långvarig kallparkering, eftersom LidAid tar sin energi från bilens 12 V-batteri. Följ biltillverkarens anvisningar vid användning av underhållsladdare. LidAid har ingen batterispänningsmätning eller underspänningsbrytning.'],
+        ['#lidaid .package-item:nth-child(1) > div', '<strong>LidAid-styrenhet</strong> i tålig plastkapsling med steglös reglering'],
+        ['#lidaid .package-item:nth-child(2) > div', '<strong>Tåligt, krympslangsskyddat värmeelement</strong> och temperaturgivare'],
+        ['#lidaid .package-item:nth-child(3) > div', '<strong>Anslutningstillbehör</strong>, kopplingsdon och säkringshållare'],
         ['#lidaid .package-item:nth-child(4) > div', '<strong>Tydlig monteringsanvisning</strong> (FI / EN) med kopplingsschema'],
-        ['#lidaid .package-item:nth-child(5) > div', '<strong>2 års fabriksgaranti</strong> och direkt telefonsupport från uppfinnaren'],
+        ['#lidaid .package-item:nth-child(5) > div', '<strong>24 månaders tillverkargaranti</strong> och direkt telefonsupport från produktutvecklaren'],
         ['#takavalokytkin .benefit-item:nth-child(1) span', '<strong>Mönsterskyddad teknik:</strong> Förhindrar att bilens bakre dimljus tänds och bländar i speglarna.'],
         ['#takavalokytkin .benefit-item:nth-child(2) span', '<strong>Två modellval:</strong> Optimerad separat för LED-ljus (TBS-231-L) och traditionella glödlampor (TBS-221).'],
-        ['#takavalokytkin .benefit-item:nth-child(3) span', '<strong>Enkel montering:</strong> Installeras dolt bakom bagageutrymmets klädsel direkt vid bakljuskontakterna med medföljande tillbehör.'],
+        ['#takavalokytkin .benefit-item:nth-child(3) span', '<strong>Enkel montering:</strong> TBS-brytaren monteras på kablarna i släpvagnens bakdel med medföljande monteringstillbehör och enligt monteringsanvisningen.'],
         ['#takavalokytkin .package-item:nth-child(1) > div', '<strong>TBS-brytarenhet</strong> i vald LED- eller glödlampsmodell'],
         ['#takavalokytkin .package-item:nth-child(2) > div', '<strong>Färdig fordonskabelsats</strong> med skyddshölje och märkta ledare'],
         ['#takavalokytkin .package-item:nth-child(3) > div', '<strong>Strömtjuvar</strong> och ringkabelsko för jordning'],
         ['#takavalokytkin .package-item:nth-child(4) > div', '<strong>Detaljerad svensk installations- och kopplingsanvisning</strong>'],
-        ['#takavalokytkin .package-item:nth-child(5) > div', '<strong>2 års tillverkargaranti</strong> och direkt teknisk monteringssupport'],
+        ['#takavalokytkin .package-item:nth-child(5) > div', '<strong>24 månaders tillverkargaranti</strong> och direkt teknisk monteringssupport'],
         ['.process-step-card:nth-child(1) p', 'Fyll i kontaktformuläret nedan eller ring uppfinnaren direkt (<a href="tel:+358443069752">+358 44 306 9752</a>). Ange produkt samt din bil- eller släpvagnsmodell.'],
-        ['.process-guarantee-bar .guarantee-pill:nth-child(1) span', '<strong>2 års tillverkargaranti</strong> på alla produkter'],
+        ['.process-guarantee-bar .guarantee-pill:nth-child(1) span', '<strong>24 månaders tillverkargaranti</strong> på alla produkter'],
         ['.process-guarantee-bar .guarantee-pill:nth-child(2) span', '<strong>14 dagars nöjdhetsgaranti</strong> och full returrätt'],
         ['.process-guarantee-bar .guarantee-pill:nth-child(3) span', '<strong>Direkt support från uppfinnaren:</strong> <a href="tel:+358443069752">+358 44 306 9752</a>'],
         ['#tarina .story-text > p:nth-of-type(1)', 'Qeino Oy föddes ur ett verkligt behov och en finsk ingenjörsanda som aldrig nöjer sig med halvdana lösningar. När köld, blötsnö och underkylt regn gjorde morgonladdningen av elbilen till en kamp inleddes produktutvecklingen.'],
@@ -726,15 +736,16 @@
         ['.story-author-meta', '<strong>Hannu Alhovuori</strong> — Grundare &amp; Elingenjör, Qeino Oy'],
         ['.csw-price-pill', '129,00 € <small>(inkl. moms 25,5 %)</small>'],
         ['.faq-item:nth-child(2) .faq-answer p', 'Valet beror på släpvagnens bakljus. Om släpet har moderna <strong>LED-bakljus</strong> väljer du <strong>TBS-231-L</strong>. Om släpet har traditionella <strong>glödlampor</strong> väljer du <strong>TBS-221</strong>.'],
-        ['.contact-obsidian-footer .obsidian-perk:nth-child(1) span', '<strong>2 års fabriksgaranti</strong> &amp; 14 dagars returrätt'],
-        ['.contact-obsidian-footer .obsidian-perk:nth-child(2) span', '<strong>Leverans inom 1–2 vardagar</strong> med spårningskod'],
+        ['.contact-obsidian-footer .obsidian-perk:nth-child(1) span', '<strong>Garanti: 24 månader</strong> &amp; 14 dagars returrätt'],
+        ['.contact-obsidian-footer .obsidian-perk:nth-child(2) span', '<strong>Snabb Posti-leverans</strong> (normalt 1–2 vardagar)'],
         ['.contact-obsidian-footer .obsidian-perk:nth-child(3) span', '<strong>Inga mellanhänder</strong> — direkt support från elingenjören'],
         ['label[for="inquiryProduct"]', 'Välj produkt eller ärende <span class="required-star">*</span>'],
         ['label[for="inquiryName"]', 'Namn <span class="required-star">*</span>'],
         ['label[for="inquiryEmail"]', 'E-postadress <span class="required-star">*</span>'],
         ['#inquirySuccess p', 'Mottagare: <strong>info@qeino.fi</strong>. Om du använder webbmejl (t.ex. Gmail) klickar du på "Kopiera meddelande till urklipp" ovan och klistrar in meddelandet direkt.'],
         ['.footer-col:nth-child(3) .footer-links li:nth-child(3)', 'Tel: <a href="tel:+358443069752">+358 44 306 9752</a>'],
-        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'E-post: <a href="mailto:info@qeino.fi">info@qeino.fi</a>']
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'E-post: <a href="mailto:info@qeino.fi">info@qeino.fi</a>'],
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(5)', 'Webbplats: <a href="https://qeino.fi">www.qeino.fi</a>']
       ],
       tailText: [
         // Elements containing an icon/dot child + trailing text node
@@ -848,14 +859,14 @@
         ['.hero-switch-btn[data-hero-product="tbs"]', 'TBS Taillight Switch'],
 
         // Trust Ribbon
-        ['.trust-ribbon .trust-item:nth-child(1) h3', '2-Year Factory Warranty'],
+        ['.trust-ribbon .trust-item:nth-child(1) h3', '24-Month Warranty'],
         ['.trust-ribbon .trust-item:nth-child(1) p', 'Finnish build quality direct from the manufacturer in Sipoo.'],
         ['.trust-ribbon .trust-item:nth-child(2) h3', '14-Day Return Guarantee'],
         ['.trust-ribbon .trust-item:nth-child(2) p', 'Full consumer-protection right of return.'],
-        ['.trust-ribbon .trust-item:nth-child(3) h3', 'In Stock in Finland'],
-        ['.trust-ribbon .trust-item:nth-child(3) p', 'Dispatched in 1–2 business days with parcel tracking.'],
-        ['.trust-ribbon .trust-item:nth-child(4) h3', '12 V Battery Safe'],
-        ['.trust-ribbon .trust-item:nth-child(4) p', 'Smart automatic shut-off above +4 °C protects your battery.'],
+        ['.trust-ribbon .trust-item:nth-child(3) h3', 'Fast Posti Dispatch from Sipoo'],
+        ['.trust-ribbon .trust-item:nth-child(3) p', 'In-stock items usually ship within 1–2 business days with Posti tracking.'],
+        ['.trust-ribbon .trust-item:nth-child(4) h3', 'Automatic +4 °C Cutoff'],
+        ['.trust-ribbon .trust-item:nth-child(4) p', 'NTC thermal sensor automatically shuts off heating at +4 °C.'],
 
         // LidAid Section
         ['#lidaid .section-title', 'LidAid Charge Port Heater'],
@@ -867,18 +878,18 @@
         ['#lidaidHotspots .hotspot-pin:nth-child(3) strong', 'Temperature Dial'],
         ['#lidaidHotspots .hotspot-pin:nth-child(3) em', 'Stepless control +45 ... +65 °C'],
         ['#lidaidHotspots .hotspot-pin:nth-child(4) strong', 'Harness & NTC Sensor'],
-        ['#lidaidHotspots .hotspot-pin:nth-child(4) em', '12 V wake-up wire & precision thermal sensor'],
+        ['#lidaidHotspots .hotspot-pin:nth-child(4) em', '12 V connection & precision NTC thermal sensor'],
         ['#zoomBadge span', 'Enlarge photo'],
         ['#lidaid .media-quote-text', '"An inventor from Sipoo solved the winter nightmare of EV drivers — a thermostat-controlled heater keeps the charge flap working even in biting sub-zero cold."'],
         ['#lidaid .media-article-link span', 'Read full article in Ilta-Sanomat (FI)'],
         ['#lidaid .product-lead-text', 'A Finnish-engineered, field-proven microprocessor heating system for electric vehicles and plug-in hybrids.'],
-        ['#lidaid .product-desc-body', 'LidAid installs discreetly inside the charge flap cavity. Its ultra-thin, flexible silicone heating element warms the latch mechanism and weather seals with zero visible modifications to the bodywork. The controller monitors ambient temperature and activates automatically only in freezing weather.'],
+        ['#lidaid .product-desc-body', 'LidAid’s heating element installs discreetly inside the charge flap structure. Its compact heating element fits inside the flap cavity to warm the latch mechanism and weather seals without modifying the car’s exterior. The unit measures ambient temperature with an NTC thermal sensor and controls heating automatically, shutting off when the sensor reaches +4 °C.'],
 
         // Compatibility
         ['.compat-header-title span', 'Vehicle Compatibility Guide'],
         ['.compat-badge', 'Fits all Type 2 / CCS vehicles'],
         ['.compat-chip[data-brand="other"]', 'All Other Brands'],
-        ['.compat-result-footer .compat-tag:nth-child(1) span', '12 V wake-up feed'],
+        ['.compat-result-footer .compat-tag:nth-child(1) span', '12 V electrical system'],
         ['.compat-result-footer .compat-tag:nth-child(2) span', 'Install time ~30–45 min'],
 
         // Winter Sim
@@ -892,7 +903,7 @@
         ['.sim-temp-meta', 'Simulated Ambient Temp'],
         ['.sim-gauge-head > span:first-child', 'Heating Element Output'],
         ['.sim-feedback-item:nth-child(1) .sim-kpi-label', 'Heating Element'],
-        ['.sim-feedback-item:nth-child(2) .sim-kpi-label', 'Battery Protection & Draw'],
+        ['.sim-feedback-item:nth-child(2) .sim-kpi-label', 'Power Supply & Draw'],
 
         // LidAid Video
         ['#lidaid .video-title', 'Field Test: Charge flap soaked overnight at −15 °C'],
@@ -903,24 +914,28 @@
         // LidAid Specs & Package & Pricing
         ['#lidaid .specs-title span', 'Technical Specifications (LidAid)'],
         ['#lidaid .specs-list li:nth-child(1) .spec-name', 'Operating Voltage'],
-        ['#lidaid .specs-list li:nth-child(2) .spec-name', 'Standby Current'],
-        ['#lidaid .specs-list li:nth-child(3) .spec-name', 'Heating Power'],
-        ['#lidaid .specs-list li:nth-child(3) .spec-val', 'Average ~20 W (50 W element)'],
+        ['#lidaid .specs-list li:nth-child(1) .spec-val', '12 V DC, from car battery'],
+        ['#lidaid .specs-list li:nth-child(2) .spec-name', 'Heating Power'],
+        ['#lidaid .specs-list li:nth-child(2) .spec-val', 'approx. 20 W'],
+        ['#lidaid .specs-list li:nth-child(3) .spec-name', 'Automatic Cutoff'],
+        ['#lidaid .specs-list li:nth-child(3) .spec-val', '+4 °C (measured by NTC sensor)'],
         ['#lidaid .specs-list li:nth-child(4) .spec-name', 'Temperature Range'],
         ['#lidaid .specs-list li:nth-child(5) .spec-name', 'Ambient Rating'],
         ['#lidaid .specs-list li:nth-child(6) .spec-name', 'Enclosure Dimensions'],
-        ['#lidaid .package-header h3', 'In the Box (Plug-and-Play Kit)'],
+        ['#lidaidBatteryAdvisory h3', 'Power Supply & Battery Maintenance Recommendation'],
+        ['#lidaidBatteryAdvisory .advisory-p1', 'LidAid can also operate while the vehicle is parked and switched off. While heating is active, it draws its power from the car’s 12 V battery. Heating shuts off automatically when the thermal sensor reaches +4 °C, such as in a heated garage or indoor parking facility.'],
+        ['#lidaid .package-header h3', 'In the Box'],
         ['#lidaid .price-label', 'Pricing & Orders'],
         ['#lidaid .price-amount', '€249.00'],
         ['#lidaid .price-vat', 'incl. 25.5% VAT'],
-        ['#lidaid .price-subtext', 'Plus €9.90 shipping within Finland. International shipping is confirmed separately.'],
+        ['#lidaid .price-subtext', 'Shipping to mainland Finland €9.90 / order. For multi-unit or international orders, shipping is confirmed separately as needed.'],
         ['#lidaid .pricing-action-box .btn-primary span', 'Order / Request Quote'],
         ['#lidaidManualBtn span', 'Download Manual (PDF)'],
         ['#lidaid .manual-group-label', 'Official installation & user manuals:'],
 
         // TBS Section
         ['#takavalokytkin .section-title', 'Trailer Taillight Switch (TBS)'],
-        ['#takavalokytkin .section-subtitle', 'Design-protected Finnish switch unit that turns your trailer’s taillights into handy reversing lights — without activating the tow vehicle’s blinding rear fog light.'],
+        ['#takavalokytkin .section-subtitle', 'Design-protected Finnish switch unit that lets you operate separately installed trailer work and reversing lights without activating the tow vehicle’s blinding rear fog light.'],
         ['.model-selector-label', 'Choose your trailer’s light type:'],
         ['.tbs-model-tab[data-model="TBS-231-L"] .tbs-tab-sub', 'For LED Taillights • €149.00'],
         ['.tbs-model-tab[data-model="TBS-221"] .tbs-tab-sub', 'For Incandescent Bulbs • €149.00'],
@@ -934,7 +949,9 @@
         ['#tbsHotspots .hotspot-pin:nth-child(4) em', 'Connects directly — no 13-pin socket required'],
         ['#takavalokytkin .zoom-hint span', 'Enlarge photo'],
         ['#takavalokytkin .product-lead-text', 'Safe, stress-free trailer reversing in dark driveways, cottage roads, and job sites.'],
-        ['#takavalokytkin .product-desc-body', 'The TBS taillight switch solves a classic frustration: backing up a trailer in the dark with zero rear visibility. The unit lets you switch on the trailer’s own taillights as reversing and work lights without turning on your car’s blinding rear fog lamp.'],
+        ['#takavalokytkin .product-desc-body', 'The TBS taillight switch solves a familiar problem: rear visibility can be poor when reversing a trailer. The switch lets you operate separately installed trailer lights as work and reversing lights without turning on the car’s blinding rear fog lamp.'],
+        ['#tbsUsageNotice h3', 'Intended Use'],
+        ['#tbsUsageNotice p', 'Separate work and reversing lights controlled via TBS are intended for yards and private areas only — not for use on public roads.'],
         ['#takavalokytkin .video-title', 'Demo Video: Triggering trailer lights via hazard flashers at night'],
         ['#takavalokytkin .video-badge', 'Real Field Test'],
         ['#takavalokytkin .video-play-label', 'Play demonstration (0:17)'],
@@ -950,11 +967,11 @@
         ['#takavalokytkin .specs-list li:nth-child(4) .spec-val', 'Two-position toggle switch (ON / OFF)'],
         ['#takavalokytkin .specs-list li:nth-child(5) .spec-name', 'Made In'],
         ['#takavalokytkin .specs-list li:nth-child(5) .spec-val', 'Finland (Sipoo)'],
-        ['#takavalokytkin .package-header h3', 'In the Box (Plug-and-Play Kit)'],
+        ['#takavalokytkin .package-header h3', 'In the Box'],
         ['#takavalokytkin .price-label', 'Pricing & Orders (TBS-231-L & TBS-221)'],
         ['#takavalokytkin .price-amount', '€149.00'],
         ['#takavalokytkin .price-vat', 'incl. 25.5% VAT'],
-        ['#takavalokytkin .price-subtext', 'Plus €9.90 shipping within Finland. International shipping is confirmed separately.'],
+        ['#takavalokytkin .price-subtext', 'Shipping to mainland Finland €9.90 / order. For multi-unit or international orders, shipping is confirmed separately as needed.'],
         ['#takavalokytkin .pricing-action-box .btn-primary span', 'Order / Request Quote'],
         ['#tbsManualBtnText', 'Download Manual (PDF)'],
         ['#takavalokytkin .manual-group-label', 'Official installation & user manuals:'],
@@ -973,8 +990,8 @@
         ['.process-step-card:nth-child(1) h3', '1. Pick a product & reach out'],
         ['.process-step-card:nth-child(2) h3', '2. Confirmation & clear invoice'],
         ['.process-step-card:nth-child(2) p', 'We confirm your order by email. Consumers pay safely via bank transfer or MobilePay; businesses receive an official e-invoice (14 days net).'],
-        ['.process-step-card:nth-child(3) h3', '3. Fast dispatch from Sipoo'],
-        ['.process-step-card:nth-child(3) p', 'Parcels ship within 1–2 business days with full tracking (€9.90 shipping in Finland; international shipping is confirmed separately). Every order includes complete mounting hardware and clear English installation instructions.'],
+        ['.process-step-card:nth-child(3) h3', '3. Fast Posti Dispatch from Sipoo'],
+        ['.process-step-card:nth-child(3) p', 'In-stock products usually ship within 1–2 business days with Posti tracking. Shipping to mainland Finland is €9.90 / order. For multi-unit or international orders, shipping is confirmed separately as needed.'],
 
         // Founder Story
         ['#tarina .section-title', 'The Story Behind Qeino'],
@@ -982,9 +999,9 @@
         ['.csw-badge', 'Also Available'],
         ['.csw-content strong', 'Webasto & Eberspächer Remote Control (CSW-1):'],
         ['.csw-content > span', 'Trigger your vehicle’s auxiliary heater directly using your original factory car key — no bulky extra fobs. Built and tested in Sipoo.'],
-        ['.csw-shipping-note', '+ €9.90 shipping in Finland (international confirmed separately)'],
+        ['.csw-shipping-note', 'Shipping mainland Finland €9.90 / order (multi-unit/international confirmed separately)'],
         ['.csw-order-link', 'Order CSW-1 →'],
-        ['.story-quote-card blockquote', '"I got tired of banging frozen charge doors with my fist and thawing them with a heat gun on sub-zero mornings. I knew there had to be a smarter, rock-solid way that never compromises the car’s warranty."'],
+        ['.story-quote-card blockquote', '"I got tired of banging frozen charge doors with my fist and thawing them with a heat gun on sub-zero mornings. I knew there had to be a smarter, reliable way tucked neatly inside the charge flap structure."'],
 
         // B2B
         ['#jalleenmyyjat .section-title', 'Partnering with Dealerships & Workshops'],
@@ -1007,13 +1024,15 @@
         // FAQ
         ['#ukk .section-title', 'Frequently Asked Questions'],
         ['#ukk .section-subtitle', 'Find clear answers to the most common questions about installation, operation, and warranties.'],
-        ['.faq-item:nth-child(1) .faq-question > span:first-child', 'Does LidAid drain the car’s battery if parked in the cold for days?'],
-        ['.faq-item:nth-child(1) .faq-answer p', 'No. LidAid connects to the car’s 12 V wake-up feed, so it only operates while the vehicle is awake or actively charging. In addition, the microprocessor automatically cuts heating whenever ambient temperature rises above +4 °C. If the car remains parked for more than two days, we recommend using a 12 V battery charger.'],
+        ['.faq-item:nth-child(1) .faq-question > span:first-child', 'How does LidAid use the car’s 12 V battery when parked in the cold?'],
+        ['.faq-item:nth-child(1) .faq-answer p', 'LidAid can also operate while the vehicle is parked and switched off, drawing its heating energy (approx. 20 W) from the car’s 12 V battery. Heating shuts off automatically when the NTC thermal sensor reaches +4 °C, such as in a heated garage. LidAid does not feature battery voltage monitoring or low-voltage cutoff, so we recommend using a 12 V battery maintenance charger during extended cold-weather parking in accordance with the vehicle manufacturer’s guidelines.'],
         ['.faq-item:nth-child(2) .faq-question > span:first-child', 'How do I choose the right TBS model (TBS-231-L vs. TBS-221)?'],
         ['.faq-item:nth-child(3) .faq-question > span:first-child', 'Can the trailer taillight switch be used on public roads?'],
-        ['.faq-item:nth-child(3) .faq-answer p', 'The taillight switch is not approved for public highway driving. It may only be activated off public roads — such as on cottage lanes, construction sites, private yards, or loading areas. Keep the switch OFF during normal road driving.'],
+        ['.faq-item:nth-child(3) .faq-answer p', 'Separate work and reversing lights controlled via TBS are intended for yards and private areas only, not for use on public roads. Keep the switch OFF when driving on public roads.'],
         ['.faq-item:nth-child(4) .faq-question > span:first-child', 'Does the TBS taillight switch work on 24 V electrical systems?'],
         ['.faq-item:nth-child(4) .faq-answer p', 'The unit is designed for 12 V passenger-vehicle systems. However, it can easily be installed on a 24 V system by placing a 1 W, 300-ohm series resistor on the positive supply wire.'],
+        ['.faq-item:nth-child(5) .faq-question > span:first-child', 'Does installing LidAid affect my vehicle’s factory warranty?'],
+        ['.faq-item:nth-child(5) .faq-answer p', 'LidAid connects to the car’s 12 V electrical system per the installation manual and requires no direct connection to the high-voltage battery. However, we cannot speak for how each automaker treats aftermarket accessories, so checking any potential effect on the vehicle’s factory warranty remains the customer’s responsibility.'],
 
         // Contact
         ['#yhteystiedot .section-title', 'Contact & Order Inquiries'],
@@ -1046,7 +1065,8 @@
         ['#inquiryProduct option[value="Webaston kauko-ohjain CSW-1"]', 'Webasto Remote Control CSW-1 — €129.00'],
         ['#inquiryProduct option[value="Jälleenmyynti & tukkuhinnasto"]', 'Reseller & Wholesale Pricing (B2B)'],
         ['#inquiryProduct option[value="Yleinen tiedustelu"]', 'General Question or Installation Support'],
-        ['#formPricingNote', 'Prices include 25.5% VAT. Shipping is €9.90 within Finland — international shipping is confirmed separately.'],
+        ['#formPricingNote', 'All prices include 25.5% VAT. Shipping to mainland Finland is €9.90 / order. For multi-unit or international orders, shipping is confirmed separately as needed.'],
+        ['#warrantyLegalNote', 'The 24-month warranty covers material and manufacturing defects under normal use per the warranty terms. This warranty does not limit statutory consumer rights.'],
         ['label[for="inquiryPhone"]', 'Phone Number'],
         ['.form-row .label-hint', 'optional'],
         ['label[for="inquiryMessage"]', 'Message or Question'],
@@ -1070,7 +1090,7 @@
         ['.footer-col:nth-child(3) h2', 'Contact Details'],
         ['.footer-col:nth-child(3) .footer-links li:nth-child(2)', 'Pohjanniityntie 15, 04130 Sipoo, Finland'],
         ['.footer-copy-email-btn span', 'Copy email address'],
-        ['.footer-col:nth-child(3) .footer-links li:nth-child(6) a', 'Reseller Partnerships'],
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(7) a', 'Reseller Partnerships'],
         ['.footer-bottom > div:first-child', '© 2026 Qeino Oy. All rights reserved.'],
         ['.made-in-finland span', '🇫🇮 Finnish Quality & Engineering'],
         ['.mobile-bar-btn.call-btn span', 'Call Inventor'],
@@ -1081,24 +1101,25 @@
         ['.hero-badges .hero-badge-item:nth-child(1) .hero-badge-text', '100% Designed &amp;<br>Tested in Finland'],
         ['.hero-badges .hero-badge-item:nth-child(2) .hero-badge-text', 'Built for Arctic<br>Winters (−40 °C)'],
         ['.hero-badges .hero-badge-item:nth-child(3) .hero-badge-text', 'Safe &amp; Easy<br>12 V Integration'],
-        ['#lidaid .benefit-item:nth-child(1) span', '<strong>Fully Automatic:</strong> Shuts off automatically whenever ambient temperature exceeds +4 °C.'],
-        ['#lidaid .benefit-item:nth-child(2) span', '<strong>Safe 12 V System:</strong> Zero impact on the high-voltage battery or vehicle factory warranty.'],
+        ['#lidaid .benefit-item:nth-child(1) span', '<strong>Automatic Temperature Control:</strong> Measures temperature with an NTC thermal sensor and shuts off heating when the sensor reaches +4 °C.'],
+        ['#lidaid .benefit-item:nth-child(2) span', '<strong>12 V Electrical System:</strong> Controller connects to the car’s 12 V electrical system per the manual — no direct connection to the high-voltage battery required.'],
         ['#lidaid .benefit-item:nth-child(3) span', '<strong>Adjustable Temperature:</strong> Stepless +45 °C ... +65 °C dial tailored to your vehicle.'],
-        ['#lidaid .package-item:nth-child(1) > div', '<strong>LidAid Controller Unit</strong> in a durable enclosure with a stepless temperature dial'],
-        ['#lidaid .package-item:nth-child(2) > div', '<strong>Flexible Silicone Heating Element</strong> with adhesive backing &amp; NTC sensor'],
-        ['#lidaid .package-item:nth-child(3) > div', '<strong>Complete Wiring Kit</strong>, splice connectors, and inline fuse holder'],
-        ['#lidaid .package-item:nth-child(4) > div', '<strong>Clear Illustrated Installation Manual</strong> (English &amp; Finnish) with wiring diagram'],
-        ['#lidaid .package-item:nth-child(5) > div', '<strong>2-Year Factory Warranty</strong> and direct phone support from the inventor'],
+        ['#lidaidBatteryAdvisory .advisory-p2', '<strong>Battery Maintenance Recommendation:</strong> We recommend using a 12 V battery maintenance charger especially during extended cold-weather parking, as LidAid draws its heating energy from the car’s 12 V battery. Follow the vehicle manufacturer’s instructions when using a maintenance charger. LidAid has no battery voltage monitoring or low-voltage cutoff.'],
+        ['#lidaid .package-item:nth-child(1) > div', '<strong>LidAid Controller Unit</strong> in a durable plastic enclosure with stepless adjustment'],
+        ['#lidaid .package-item:nth-child(2) > div', '<strong>Durable Heat-Shrink-Protected Heating Element</strong> and thermal sensor'],
+        ['#lidaid .package-item:nth-child(3) > div', '<strong>Wiring Accessories</strong>, installation connectors, and fuse holder'],
+        ['#lidaid .package-item:nth-child(4) > div', '<strong>Clear Illustrated Installation Manual</strong> (FI / EN) with wiring diagrams'],
+        ['#lidaid .package-item:nth-child(5) > div', '<strong>24-Month Manufacturer Warranty</strong> and direct phone support from the developer'],
         ['#takavalokytkin .benefit-item:nth-child(1) span', '<strong>Design-Protected Technology:</strong> Prevents the car’s rear fog lamp from blinding your mirrors while reversing.'],
         ['#takavalokytkin .benefit-item:nth-child(2) span', '<strong>Two Dedicated Models:</strong> Engineered separately for LED taillights (TBS-231-L) and incandescent bulbs (TBS-221).'],
-        ['#takavalokytkin .benefit-item:nth-child(3) span', '<strong>Simple Installation:</strong> Mounts cleanly behind trunk trim straight to taillight wires using included hardware.'],
+        ['#takavalokytkin .benefit-item:nth-child(3) span', '<strong>Easy Installation:</strong> TBS switch installs onto the rear trailer wiring harness using the included hardware and installation manual.'],
         ['#takavalokytkin .package-item:nth-child(1) > div', '<strong>TBS Switch Unit</strong> in your chosen LED or incandescent bulb model'],
         ['#takavalokytkin .package-item:nth-child(2) > div', '<strong>Pre-wired Automotive Harness</strong> with protective sleeve &amp; labeled leads'],
         ['#takavalokytkin .package-item:nth-child(3) > div', '<strong>Quick-splice Connectors</strong> and ring ground terminal'],
         ['#takavalokytkin .package-item:nth-child(4) > div', '<strong>Step-by-step English Installation &amp; Wiring Manual</strong>'],
-        ['#takavalokytkin .package-item:nth-child(5) > div', '<strong>2-Year Manufacturer Warranty</strong> and direct technical installation support'],
+        ['#takavalokytkin .package-item:nth-child(5) > div', '<strong>24-Month Manufacturer Warranty</strong> and direct technical installation support'],
         ['.process-step-card:nth-child(1) p', 'Fill in the inquiry form below or call the inventor directly (<a href="tel:+358443069752">+358 44 306 9752</a>). Let us know the product and your vehicle or trailer model.'],
-        ['.process-guarantee-bar .guarantee-pill:nth-child(1) span', '<strong>2-Year Manufacturer Warranty</strong> on every device'],
+        ['.process-guarantee-bar .guarantee-pill:nth-child(1) span', '<strong>24-Month Manufacturer Warranty</strong> on every device'],
         ['.process-guarantee-bar .guarantee-pill:nth-child(2) span', '<strong>14-Day Satisfaction Guarantee</strong> &amp; full right of return'],
         ['.process-guarantee-bar .guarantee-pill:nth-child(3) span', '<strong>Direct Support from the Inventor:</strong> <a href="tel:+358443069752">+358 44 306 9752</a>'],
         ['#tarina .story-text > p:nth-of-type(1)', 'Qeino Oy was born out of real-world frustration and Finnish engineering grit that refuses half-baked fixes. When sub-zero cold, slush, and freezing rain turned morning EV charging into a battle, development began.'],
@@ -1107,15 +1128,16 @@
         ['.story-author-meta', '<strong>Hannu Alhovuori</strong> — Founder &amp; Electrical Engineer, Qeino Oy'],
         ['.csw-price-pill', '€129.00 <small>(incl. 25.5% VAT)</small>'],
         ['.faq-item:nth-child(2) .faq-answer p', 'Simply match your trailer’s taillights. If your trailer uses modern <strong>LED taillights</strong>, choose <strong>TBS-231-L</strong>. If it uses traditional <strong>incandescent bulbs</strong>, choose <strong>TBS-221</strong>.'],
-        ['.contact-obsidian-footer .obsidian-perk:nth-child(1) span', '<strong>2-Year Factory Warranty</strong> &amp; 14-day return policy'],
-        ['.contact-obsidian-footer .obsidian-perk:nth-child(2) span', '<strong>Dispatched in 1–2 business days</strong> with parcel tracking'],
+        ['.contact-obsidian-footer .obsidian-perk:nth-child(1) span', '<strong>Warranty: 24 Months</strong> &amp; 14-day return policy'],
+        ['.contact-obsidian-footer .obsidian-perk:nth-child(2) span', '<strong>Fast Posti Dispatch</strong> (usually 1–2 business days)'],
         ['.contact-obsidian-footer .obsidian-perk:nth-child(3) span', '<strong>No middlemen</strong> — direct support from the electrical engineer'],
         ['label[for="inquiryProduct"]', 'Select product or topic <span class="required-star">*</span>'],
         ['label[for="inquiryName"]', 'Full Name <span class="required-star">*</span>'],
         ['label[for="inquiryEmail"]', 'Email Address <span class="required-star">*</span>'],
         ['#inquirySuccess p', 'Recipient: <strong>info@qeino.fi</strong>. If you use webmail (e.g., Gmail), click "Copy message to clipboard" above and paste it straight in.'],
         ['.footer-col:nth-child(3) .footer-links li:nth-child(3)', 'Phone: <a href="tel:+358443069752">+358 44 306 9752</a>'],
-        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'Email: <a href="mailto:info@qeino.fi">info@qeino.fi</a>']
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(4)', 'Email: <a href="mailto:info@qeino.fi">info@qeino.fi</a>'],
+        ['.footer-col:nth-child(3) .footer-links li:nth-child(5)', 'Website: <a href="https://qeino.fi">www.qeino.fi</a>']
       ],
       tailText: [
         ['.hero-section .teaser', '01 / Finnish Automotive Innovation'],

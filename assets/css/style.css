@@ -4547,3 +4547,71 @@ textarea.form-control {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   TECHNICAL ADVISORY & WARRANTY LEGAL NOTES
+   ========================================================================== */
+
+.tech-advisory-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand-blue);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.tech-advisory-box.tbs-usage-notice {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  border-left-color: #D97706;
+  margin-top: 18px;
+}
+
+.tech-advisory-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tech-advisory-header svg {
+  color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+.tech-advisory-box.tbs-usage-notice .tech-advisory-header svg {
+  color: #B45309;
+}
+
+.tech-advisory-header h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tech-advisory-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.tech-advisory-box p + p {
+  margin-top: 10px;
+}
+
+.tech-advisory-box p strong {
+  color: var(--text-primary);
+}
+
+.warranty-legal-note {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #CBD5E1;
+}
